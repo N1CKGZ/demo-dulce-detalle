@@ -1,0 +1,81 @@
+{
+  "slug": "demo-dulce-detalle",
+  "modo_demo": true,
+  "banner_demo": "Sitio de muestra · ¿Quieres una página así para tu negocio por $399?",
+  "url_publica": "https://n1ckgz.github.io/demo-dulce-detalle/",
+  "nombre": "Dulce Detalle Repostería",
+  "giro": "Repostería artesanal y postres",
+  "eslogan": "Postres hechos en casa para celebrar cualquier momento.",
+  "whatsapp_10_digitos": "7561170294",
+  "direccion": "Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)",
+  "google_maps_url": "https://maps.google.com/?q=Chilpancingo+Guerrero",
+  "zona_horaria": "America/Mexico_City",
+  "horarios": [
+    {
+      "dias": [1, 2, 3, 4, 5, 6],
+      "apertura": "09:00",
+      "cierre": "19:00",
+      "texto": "Lun a Sáb: 9:00 AM - 7:00 PM"
+    },
+    {
+      "dias": [0],
+      "apertura": "10:00",
+      "cierre": "15:00",
+      "texto": "Domingo: 10:00 AM - 3:00 PM"
+    }
+  ],
+  "estilo": {
+    "tema": "claro-pastel",
+    "primario": "#BE185D",
+    "fondo": "#FFFBF7",
+    "texto": "#27272A"
+  },
+  "funciones": {
+    "carrito_whatsapp": true,
+    "texto_boton_pedido": "Cotizar / Pedir por WhatsApp"
+  },
+  "catalogo": [
+    {
+      "categoria": "Pasteles",
+      "nombre": "Pastel Tres Leches (10 personas)",
+      "descripcion": "Bizcocho de vainilla con relleno de durazno o fresa.",
+      "precio": 320,
+      "imagen": null
+    },
+    {
+      "categoria": "Pasteles",
+      "nombre": "Mini Pastel Bento",
+      "descripcion": "Ideal para regalar (2 a 4 personas), decorado con frase corta.",
+      "precio": 160,
+      "imagen": null
+    },
+    {
+      "categoria": "Postres Individuales",
+      "nombre": "Rebanada de Cheesecake de Zarzamora",
+      "descripcion": "Base de galleta dorada con mermelada casera.",
+      "precio": 65,
+      "imagen": null
+    },
+    {
+      "categoria": "Postres Individuales",
+      "nombre": "Flan Napolitano Individual",
+      "descripcion": "Receta tradicional con caramelo suave.",
+      "precio": 45,
+      "imagen": null
+    },
+    {
+      "categoria": "Cajas de Regalo",
+      "nombre": "Caja de 6 Cupcakes Decorados",
+      "descripcion": "Vainilla o chocolate con betún de queso crema.",
+      "precio": 180,
+      "imagen": null
+    },
+    {
+      "categoria": "Cajas de Regalo",
+      "nombre": "Caja de 6 Fresas con Chocolate",
+      "descripcion": "Cubiertas con chocolate semiamargo y blanco en empaque de regalo.",
+      "precio": 150,
+      "imagen": null
+    }
+  ]
+}

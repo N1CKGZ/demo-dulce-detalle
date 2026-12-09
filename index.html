@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulce Detalle Repostería | Repostería artesanal y postres</title>
+  <meta name="description" content="Repostería artesanal y postres. Postres hechos en casa para celebrar cualquier momento. Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)">
+  <meta name="theme-color" content="#FFFBF7">
+  <link rel="canonical" href="https://n1ckgz.github.io/demo-dulce-detalle/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dulce Detalle Repostería — Repostería artesanal y postres">
+  <meta property="og:description" content="Postres hechos en casa para celebrar cualquier momento. Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://n1ckgz.github.io/demo-dulce-detalle/">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="Dulce Detalle Repostería">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Dulce Detalle Repostería — Repostería artesanal y postres">
+  <meta name="twitter:description" content="Postres hechos en casa para celebrar cualquier momento. Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            frambuesa: '#BE185D',
+            crema: '#FFFBF7',
+            pastel: '#F7EFEA',
+            grafito: '#27272A'
+          },
+          fontFamily: {
+            display: ['"Fraunces"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --color-primario: #BE185D;
+      --color-fondo: #FFFBF7;
+      --color-superficie: #F7EFEA;
+      --color-texto: #27272A;
+    }
+    body {
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+    .font-editorial {
+      font-family: "Fraunces", Georgia, serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .pastel-hero-glow {
+      background-image: radial-gradient(circle at 82% 18%, rgba(190, 24, 93, 0.09), transparent 48%),
+        radial-gradient(circle at 12% 72%, rgba(244, 180, 200, 0.16), transparent 46%);
+    }
+    .bakery-scallop-border {
+      background-image: radial-gradient(circle at 10px 0, transparent 7px, rgba(190, 24, 93, 0.16) 7.5px, transparent 8.5px);
+      background-size: 20px 10px;
+      background-repeat: repeat-x;
+    }
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 420ms ease, transform 420ms ease;
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-block {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FFFBF7] text-[#27272A] antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Banner demo discreto superior -->
+  <div id="demo-banner" class="bg-[#F7EFEA] border-b border-[#27272A]/10 px-4 py-2 text-xs">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p id="demo-banner-text" class="text-[#27272A]/80 tracking-wide">Sitio de muestra · ¿Quieres una página así para tu negocio por $399?</p>
+      <a
+        id="demo-banner-cta"
+        href="https://wa.me/527561170294?text=Hola%2C%20vi%20el%20sitio%20de%20muestra%20de%20Dulce%20Detalle%20Reposter%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio%20por%20%24399."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-[#BE185D] hover:text-[#27272A] underline underline-offset-4 font-semibold whitespace-nowrap transition"
+      >
+        Solicitar sitio por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Navegación Atelier Pastel -->
+  <header class="sticky top-0 z-30 bg-[#FFFBF7]/95 backdrop-blur-sm border-b border-[#27272A]/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 min-w-0 group">
+        <span class="w-9 h-9 rounded-xl bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0 group-hover:border-[#BE185D]/45 transition">
+          <!-- Emblema SVG line-art de pastel artesanal (stroke-width="1.5") -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7V4.5M12 2.5c.6.6.6 1.4 0 2-.6-.6-.6-1.4 0-2z"/>
+          </svg>
+        </span>
+        <span id="nav-nombre" class="font-editorial font-semibold text-base sm:text-lg tracking-tight text-[#27272A] truncate">Dulce Detalle Repostería</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.14em] text-[#27272A]/70" aria-label="Navegación principal">
+        <a href="#carta" class="hover:text-[#BE185D] transition">Vitrina</a>
+        <a href="#armador" class="hover:text-[#BE185D] transition">Por ocasión</a>
+        <a href="#dedicatoria" class="hover:text-[#BE185D] transition">Estudio Bento</a>
+        <a href="#horarios" class="hover:text-[#BE185D] transition">Horarios y QR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero con profundidad visual, textura sutil y tarjeta resumen -->
+    <section id="inicio" class="relative overflow-hidden pastel-hero-glow border-b border-[#27272A]/10">
+      <!-- Textura sutil pastel SVG (3%–5% opacidad) -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.045] text-[#BE185D]" aria-hidden="true">
+        <defs>
+          <pattern id="atelier-dots" width="48" height="48" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
+            <circle cx="36" cy="36" r="1.1" fill="currentColor"/>
+            <path d="M36 10l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z" fill="none" stroke="currentColor" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#atelier-dots)"/>
+      </svg>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Columna izquierda: narrativa editorial y CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Badge editorial + Emblema SVG line-art abierto/cerrado (cero semáforo circular) -->
+            <div id="status-indicator" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/90 border border-[#BE185D]/20 shadow-sm text-sm text-[#27272A]" aria-live="polite">
+              <span id="status-icon-wrap" class="inline-flex items-center justify-center text-[#BE185D]" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7V4.5"/>
+                </svg>
+              </span>
+              <span id="status-editorial-text" class="tabular-nums font-medium">Consultando horario…</span>
+            </div>
+
+            <div class="space-y-4">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#BE185D] font-semibold">Atelier Pastel &amp; Vitrina de Casa</p>
+              <h1 id="hero-nombre" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#27272A] leading-[1.06]">
+                Dulce Detalle Repostería
+              </h1>
+              <p id="hero-eslogan" class="text-base sm:text-xl text-[#27272A]/80 max-w-2xl leading-relaxed">
+                Postres hechos en casa para celebrar cualquier momento.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#carta"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] text-sm font-semibold px-5 py-3 shadow-sm transition"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
+                </svg>
+                <span>Ver vitrina de postres</span>
+              </a>
+              <a
+                href="#dedicatoria"
+                class="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#FDF2F6] active:scale-95 border border-[#BE185D]/30 text-[#27272A] text-sm font-semibold px-5 py-3 transition"
+              >
+                <svg class="w-4 h-4 text-[#BE185D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/>
+                </svg>
+                <span>Dedicatoria en Pastel Bento</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Tarjeta resumen estilo caja de repostería -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-white/95 border border-[#BE185D]/20 shadow-md p-6 sm:p-7 space-y-5 relative">
+              <div class="border border-dashed border-[#BE185D]/25 rounded-xl p-4 sm:p-5 bg-[#FFFBF7] space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="space-y-1">
+                    <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Vitrina en Chilpancingo</p>
+                    <p class="font-editorial text-xl font-medium text-[#27272A]">Pedidos y entregas</p>
+                  </div>
+                  <span class="w-10 h-10 rounded-xl bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v7M9.5 10h5c1.5 3.5 1 7.5-2.5 10.5C8.5 17.5 8 13.5 9.5 10z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v10.5"/>
+                    </svg>
+                  </span>
+                </div>
+
+                <div class="space-y-2.5 text-sm border-t border-[#27272A]/10 pt-3">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.14em] text-[#27272A]/55">Ubicación y modalidad</p>
+                    <p id="hero-direccion" class="text-[#27272A]/90 mt-0.5 leading-snug">Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)</p>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs tabular-nums text-[#27272A]/80">
+                    <div class="rounded-lg bg-[#F7EFEA] px-3 py-2 border border-[#27272A]/10">
+                      <span class="block text-[10px] uppercase tracking-wider text-[#BE185D] font-semibold">Lun a Sáb</span>
+                      <span>9:00 AM - 7:00 PM</span>
+                    </div>
+                    <div class="rounded-lg bg-[#F7EFEA] px-3 py-2 border border-[#27272A]/10">
+                      <span class="block text-[10px] uppercase tracking-wider text-[#BE185D] font-semibold">Domingo</span>
+                      <span>10:00 AM - 3:00 PM</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272A]/10">
+                  <a
+                    href="https://maps.google.com/?q=Chilpancingo+Guerrero"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-xs font-semibold text-[#BE185D] hover:text-[#27272A] underline underline-offset-4 transition"
+                  >
+                    Abrir Google Maps
+                  </a>
+                  <a
+                    href="https://wa.me/527561170294"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#27272A] hover:bg-[#BE185D] active:scale-95 text-[#FFFBF7] text-xs font-semibold px-3.5 py-2 tabular-nums transition"
+                  >
+                    <span>WhatsApp 756 117 0294</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divisor decorativo estilo caja de repostería -->
+      <div class="h-2.5 w-full bakery-scallop-border" aria-hidden="true"></div>
+    </section>
+
+    <!-- Franja temática representativa (atributos reales de cliente.json) -->
+    <section aria-label="Resumen del servicio" class="bg-[#F7EFEA] border-b border-dashed border-[#BE185D]/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm">
+          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="font-semibold text-[#27272A] truncate">3 líneas en vitrina</p>
+              <p class="text-[11px] text-[#27272A]/65 truncate">Pasteles, individuales y cajas</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 21a9 9 0 100-18 9 9 0 000 18z"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="font-semibold text-[#27272A] truncate">Abierto toda la semana</p>
+              <p class="text-[11px] text-[#27272A]/65 truncate tabular-nums">Lun-Sáb 9-19 · Dom 10-15</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="font-semibold text-[#27272A] truncate">Entregas flexibles</p>
+              <p class="text-[11px] text-[#27272A]/65 truncate">Punto medio y domicilio</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9zM3 7h18v3H3V7zM12 7v13"/>
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="font-semibold text-[#27272A] truncate">Col. Universal</p>
+              <p class="text-[11px] text-[#27272A]/65 truncate">Chilpancingo, Gro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vitrina / Catálogo con medallones SVG únicos, badges literales y selectores -->
+    <section id="carta" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#27272A]/12">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-[#BE185D] font-semibold">Vitrina de Casa</p>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-[#27272A] mt-1">Pasteles, porciones y cajas</h2>
+        </div>
+        <p id="catalog-count" class="text-xs font-medium text-[#27272A]/70 bg-[#F7EFEA] border border-[#27272A]/10 rounded-lg px-3 py-1.5 tabular-nums w-fit">6 opciones</p>
+      </div>
+
+      <!-- Chips de categoría interactivos con micro-íconos SVG -->
+      <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto py-4" role="tablist" aria-label="Categorías de la vitrina">
+        <button type="button" data-category="Todos" role="tab" aria-selected="true" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#BE185D] bg-[#BE185D] text-[#FFFBF7] text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer active:scale-95 transition">Todos</button>
+        <button type="button" data-category="Pasteles" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#27272A]/15 bg-white text-[#27272A]/80 hover:border-[#BE185D]/50 text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer active:scale-95 transition">Pasteles</button>
+        <button type="button" data-category="Postres Individuales" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#27272A]/15 bg-white text-[#27272A]/80 hover:border-[#BE185D]/50 text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer active:scale-95 transition">Postres Individuales</button>
+        <button type="button" data-category="Cajas de Regalo" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#27272A]/15 bg-white text-[#27272A]/80 hover:border-[#BE185D]/50 text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer active:scale-95 transition">Cajas de Regalo</button>
+      </div>
+
+      <!-- Contenedor dinámico del catálogo -->
+      <div id="menu-sections" class="mt-4 space-y-10"></div>
+    </section>
+
+    <!-- Apartado: Armador por Ocasión / Porciones (100 % contra cliente.json) -->
+    <section id="armador" class="bg-[#F7EFEA] border-t border-b border-[#27272A]/12 reveal-block is-visible">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 space-y-7">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#27272A]/12">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-[#BE185D] font-semibold">Armador por Ocasión / Porciones</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#27272A] mt-1">Combinaciones directas según tu momento</h2>
+          </div>
+          <p class="text-xs text-[#27272A]/70">Precios reales de vitrina sin cargos ni descuentos inventados</p>
+        </div>
+
+        <div id="occasion-builder-root" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Selector de los 3 escenarios reales -->
+          <div class="lg:col-span-5 space-y-3" role="group" aria-label="Escenarios por ocasión">
+            <button type="button" data-occasion-id="antojo" aria-pressed="true" class="w-full text-left rounded-2xl border border-[#BE185D] bg-white p-4 shadow-sm transition active:scale-95 cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-editorial text-lg font-medium text-[#27272A]">Antojo individual</span>
+                <span class="tabular-nums text-xs font-semibold text-[#BE185D] bg-[#FDF2F6] px-2.5 py-1 rounded-lg">$110 MXN</span>
+              </div>
+              <p class="text-xs text-[#27272A]/70 mt-1">Flan Napolitano Individual + Rebanada de Cheesecake de Zarzamora</p>
+            </button>
+
+            <button type="button" data-occasion-id="detalle" aria-pressed="false" class="w-full text-left rounded-2xl border border-[#27272A]/15 bg-white/80 hover:border-[#BE185D]/50 p-4 transition active:scale-95 cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-editorial text-lg font-medium text-[#27272A]">Detalle para 2 a 4 personas</span>
+                <span class="tabular-nums text-xs font-semibold text-[#27272A]/80 bg-[#F7EFEA] px-2.5 py-1 rounded-lg">$310 MXN</span>
+              </div>
+              <p class="text-xs text-[#27272A]/70 mt-1">Mini Pastel Bento + Caja de 6 Fresas con Chocolate</p>
+            </button>
+
+            <button type="button" data-occasion-id="celebracion" aria-pressed="false" class="w-full text-left rounded-2xl border border-[#27272A]/15 bg-white/80 hover:border-[#BE185D]/50 p-4 transition active:scale-95 cursor-pointer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-editorial text-lg font-medium text-[#27272A]">Celebración 10 personas</span>
+                <span class="tabular-nums text-xs font-semibold text-[#27272A]/80 bg-[#F7EFEA] px-2.5 py-1 rounded-lg">$500 MXN</span>
+              </div>
+              <p class="text-xs text-[#27272A]/70 mt-1">Pastel Tres Leches (10 personas) + Caja de 6 Cupcakes Decorados</p>
+            </button>
+          </div>
+
+          <!-- Detalle matemático y variantes reales del escenario elegido -->
+          <div id="occasion-detail-panel" class="lg:col-span-7 rounded-2xl border border-[#BE185D]/25 bg-[#FFFBF7] p-6 shadow-sm flex flex-col justify-between space-y-5">
+            <!-- Renderizado dinámico por app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estudio de Dedicatoria con Pastel Bento SVG en vivo, Entrega y Horario -->
+    <section id="dedicatoria" class="bg-[#FFFBF7] reveal-block is-visible">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#27272A]/12">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-[#BE185D] font-semibold">Estudio de Dedicatoria y Entrega</p>
+            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#27272A] mt-1">Dibuja tu frase en el Pastel Bento y agenda tu entrega</h2>
+          </div>
+          <p class="text-xs text-[#27272A]/65">Col. Universal, Chilpancingo, Gro.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Controles de dedicatoria, modalidad de entrega y día/horario -->
+          <div class="lg:col-span-7 rounded-2xl border border-[#27272A]/15 bg-white p-6 shadow-sm space-y-5">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <label for="dedication-input" class="block text-[11px] uppercase tracking-[0.14em] text-[#27272A]/65 font-semibold">
+                  Frase corta opcional (para Mini Pastel Bento)
+                </label>
+                <span id="dedication-counter" class="text-[11px] text-[#27272A]/60 tabular-nums">0/45</span>
+              </div>
+              <input
+                id="dedication-input"
+                type="text"
+                maxlength="45"
+                placeholder="Ej. Feliz cumpleaños, Sofía"
+                class="w-full rounded-xl bg-[#FFFBF7] border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3.5 py-2.5 text-sm text-[#27272A] placeholder-[#27272A]/40"
+              >
+              <p class="text-xs text-[#27272A]/60">Si la dejas en blanco, tu pedido viajará sin dedicatoria escrita.</p>
+            </div>
+
+            <div class="pt-4 border-t border-[#27272A]/10 space-y-2.5">
+              <p class="text-[11px] uppercase tracking-[0.14em] text-[#27272A]/65 font-semibold">Modalidad de entrega</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Modalidad de entrega">
+                <button
+                  type="button"
+                  data-delivery-mode="Punto medio"
+                  aria-pressed="true"
+                  class="rounded-xl px-4 py-3 text-left border border-[#BE185D] bg-[#FDF2F6] text-[#27272A] transition active:scale-95 cursor-pointer"
+                >
+                  <span class="block text-sm font-semibold">Punto medio</span>
+                  <span class="block text-xs text-[#27272A]/65 mt-0.5">Entrega acordada en Chilpancingo</span>
+                </button>
+                <button
+                  type="button"
+                  data-delivery-mode="Domicilio"
+                  aria-pressed="false"
+                  class="rounded-xl px-4 py-3 text-left border border-[#27272A]/20 bg-[#FFFBF7] text-[#27272A]/80 hover:border-[#BE185D]/60 transition active:scale-95 cursor-pointer"
+                >
+                  <span class="block text-sm font-semibold">Domicilio</span>
+                  <span class="block text-xs text-[#27272A]/65 mt-0.5">Entrega directa a tu dirección</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-[#27272A]/10 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-[#27272A]/65 font-semibold">Día y hora sugerida de entrega</p>
+                <span id="schedule-range-hint" class="text-[11px] text-[#BE185D] font-medium tabular-nums">Lun–Sáb: 09:00 a 19:00</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="schedule-day" class="block text-xs text-[#27272A]/70 mb-1">Día de entrega</label>
+                  <select id="schedule-day" class="w-full rounded-xl bg-[#FFFBF7] border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3 py-2.5 text-sm text-[#27272A]">
+                    <option value="1">Lunes (9:00 AM - 7:00 PM)</option>
+                    <option value="2">Martes (9:00 AM - 7:00 PM)</option>
+                    <option value="3">Miércoles (9:00 AM - 7:00 PM)</option>
+                    <option value="4">Jueves (9:00 AM - 7:00 PM)</option>
+                    <option value="5">Viernes (9:00 AM - 7:00 PM)</option>
+                    <option value="6">Sábado (9:00 AM - 7:00 PM)</option>
+                    <option value="0">Domingo (10:00 AM - 3:00 PM)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="schedule-time" class="block text-xs text-[#27272A]/70 mb-1">Horario (America/Mexico_City)</label>
+                  <select id="schedule-time" class="w-full rounded-xl bg-[#FFFBF7] border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3 py-2.5 text-sm text-[#27272A] tabular-nums">
+                    <option value="12:00">12:00 hrs</option>
+                  </select>
+                </div>
+              </div>
+              <p id="schedule-validation-msg" class="text-xs text-[#27272A]/65 tabular-nums"></p>
+            </div>
+          </div>
+
+          <!-- Vista previa en vivo con Pastel Bento ilustrado en SVG -->
+          <div class="lg:col-span-5 rounded-2xl border border-[#BE185D]/30 bg-[#FDF2F6]/65 p-6 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="flex items-center justify-between gap-2 border-b border-[#BE185D]/15 pb-3">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Pastel Bento en vivo</span>
+              <span id="preview-delivery-badge" class="text-xs font-medium text-[#27272A]/80 bg-white border border-[#27272A]/15 rounded-lg px-2.5 py-0.5">Entrega: Punto medio</span>
+            </div>
+
+            <!-- Pastelito Bento ilustrado en SVG donde se escribe la frase en Fraunces -->
+            <div class="rounded-2xl bg-white border border-[#BE185D]/20 p-4 flex flex-col items-center justify-center">
+              <svg id="bento-preview-svg" class="w-full max-w-[270px] h-auto" viewBox="0 0 280 230" role="img" aria-label="Vista previa ilustrada del Mini Pastel Bento">
+                <!-- Caja pastel de cartón / base bento -->
+                <rect x="26" y="20" width="228" height="190" rx="22" fill="#F7EFEA" stroke="#27272A" stroke-opacity="0.16" stroke-width="1.5"/>
+                <!-- Papel encerado interior con esquinas suaves -->
+                <rect x="42" y="34" width="196" height="162" rx="18" fill="#FFFBF7" stroke="#BE185D" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="5 4"/>
+                <!-- Sombra suave del pastel -->
+                <ellipse cx="140" cy="118" rx="76" ry="70" fill="#BE185D" fill-opacity="0.06"/>
+                <!-- Pastel Bento redondo con crema -->
+                <circle cx="140" cy="115" r="70" fill="#FFFDFB" stroke="#BE185D" stroke-width="1.5"/>
+                <!-- Ribete de betún decorativo -->
+                <circle cx="140" cy="115" r="61" fill="none" stroke="#F4B4C8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+                <!-- Corazón minimalista arriba del texto -->
+                <path d="M140 72c-2.5-3.2-7-2.6-8.2.8-1 2.8 1.5 5.8 8.2 9.7 6.7-3.9 9.2-6.9 8.2-9.7-1.2-3.4-5.7-4-8.2-.8z" fill="#BE185D" fill-opacity="0.18" stroke="#BE185D" stroke-width="1.4" stroke-linejoin="round"/>
+                <!-- Texto dinámico en tipografía editorial Fraunces -->
+                <text id="bento-svg-text" x="140" y="114" text-anchor="middle" fill="#27272A" style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 16px;">
+                  <tspan x="140" dy="0">Tu frase aquí</tspan>
+                </text>
+              </svg>
+              <p id="dedication-preview-text" class="mt-2 font-editorial italic text-lg text-[#27272A]/50 text-center break-words max-w-full">
+                Sin dedicatoria escrita
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <p id="studio-summary-line" class="text-xs text-[#27272A]/75 leading-relaxed">
+                Tu dedicatoria, modalidad y horario se envían automáticamente al pulsar “Cotizar / Pedir por WhatsApp”.
+              </p>
+              <a
+                id="studio-wa-cta"
+                href="https://wa.me/527561170294"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] font-semibold text-sm py-3 px-4 transition"
+              >
+                Cotizar / Pedir por WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Horarios, Ubicación y QR -->
+    <section id="horarios" class="bg-[#F7EFEA] border-t border-[#27272A]/12 reveal-block is-visible">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Horarios de atención</p>
+          <ul id="hours-list" class="space-y-2 text-sm text-[#27272A]/85 tabular-nums">
+            <li>Lun a Sáb: 9:00 AM - 7:00 PM</li>
+            <li class="text-[#27272A]/70">Domingo: 10:00 AM - 3:00 PM</li>
+          </ul>
+          <p id="mexico-clock" class="text-xs text-[#27272A]/60 tabular-nums">Hora en America/Mexico_City: calculando…</p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 border-t md:border-t-0 md:border-l border-[#27272A]/12 pt-5 md:pt-0 md:pl-6">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Entregas y contacto</p>
+          <p id="location-address" class="text-sm text-[#27272A]/85 leading-relaxed">
+            Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)
+          </p>
+          <div class="flex flex-col gap-1.5 text-xs">
+            <a
+              href="https://maps.google.com/?q=Chilpancingo+Guerrero"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#BE185D] hover:text-[#27272A] underline underline-offset-4 w-fit transition"
+            >
+              Ver en Google Maps
+            </a>
+            <a
+              href="https://wa.me/527561170294"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#27272A]/85 hover:text-[#BE185D] tabular-nums w-fit transition"
+            >
+              WhatsApp: 756 117 0294
+            </a>
+          </div>
+        </div>
+
+        <div id="qr" class="md:col-span-4 border-t md:border-t-0 md:border-l border-[#27272A]/12 pt-5 md:pt-0 md:pl-6 flex items-center gap-4">
+          <div class="bg-white border border-[#27272A]/15 rounded-xl p-2 shrink-0 shadow-sm">
+            <img
+              src="./qr.svg"
+              alt="Código QR de Dulce Detalle Repostería"
+              class="w-24 h-24 block"
+            >
+          </div>
+          <div class="space-y-2 min-w-0">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Vitrina en QR</p>
+            <p id="qr-url-label" class="text-[11px] text-[#27272A]/65 break-all">https://n1ckgz.github.io/demo-dulce-detalle/</p>
+            <a
+              href="./qr.svg"
+              download="qr.svg"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#27272A]/20 hover:border-[#BE185D] px-3 py-1.5 text-xs font-semibold text-[#27272A] hover:text-[#BE185D] active:scale-95 transition"
+            >
+              Descargar QR (SVG)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#FFFBF7] border-t border-[#27272A]/10 py-6 px-4 sm:px-6 text-xs text-[#27272A]/60">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <p id="footer-nombre" class="font-editorial text-sm text-[#27272A]/85">Dulce Detalle Repostería</p>
+      <p id="footer-direccion">Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)</p>
+    </div>
+  </footer>
+
+  <!-- Barra flotante inferior (oculta cuando hay 0 ítems) -->
+  <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 z-40 hidden transition-all duration-200">
+    <div class="max-w-xl mx-auto rounded-2xl bg-[#27272A] text-[#FFFBF7] border border-[#BE185D]/60 px-4 py-3 shadow-2xl flex items-center justify-between gap-4">
+      <div class="min-w-0">
+        <p id="floating-cart-count" class="text-xs text-[#FFFBF7]/75 tabular-nums truncate">0 productos · Punto medio</p>
+        <p id="floating-cart-total" class="font-editorial text-lg font-medium text-[#FFFBF7] tabular-nums">$0 MXN</p>
+      </div>
+      <button
+        type="button"
+        id="open-drawer-btn"
+        class="rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] font-semibold text-sm px-5 py-2.5 transition cursor-pointer whitespace-nowrap"
+      >
+        Revisar pedido
+      </button>
+    </div>
+  </div>
+
+  <!-- Drawer lateral deslizable (slide-over) -->
+  <div id="cart-drawer-root" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="cart-backdrop" class="fixed inset-0 bg-[#27272A]/45 backdrop-blur-sm transition-opacity"></div>
+
+    <aside
+      id="cart-drawer-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      class="fixed inset-y-0 right-0 w-full max-w-md bg-[#FFFBF7] text-[#27272A] border-l border-[#27272A]/15 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-200"
+    >
+      <div class="px-6 py-5 border-b border-[#27272A]/12 flex items-center justify-between gap-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Resumen del pedido</p>
+          <h2 id="drawer-title" class="font-editorial text-2xl font-medium text-[#27272A]">Tu selección</h2>
+        </div>
+        <button
+          type="button"
+          id="close-drawer-btn"
+          aria-label="Cerrar panel de pedido"
+          class="rounded-lg text-xs uppercase tracking-wider text-[#27272A]/75 hover:text-[#27272A] hover:border-[#BE185D] px-3 py-1.5 border border-[#27272A]/20 active:scale-95 cursor-pointer transition"
+        >
+          Cerrar
+        </button>
+      </div>
+
+      <div id="drawer-items" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-[#27272A]/10"></div>
+
+      <div class="px-6 py-5 border-t border-[#27272A]/12 bg-[#F7EFEA] space-y-4">
+        <div class="grid grid-cols-2 gap-3 text-xs border-b border-[#27272A]/10 pb-3">
+          <div>
+            <span class="block text-[#27272A]/55">Entrega y horario</span>
+            <strong id="drawer-delivery-mode" class="text-sm text-[#BE185D] block">Punto medio</strong>
+            <span id="drawer-schedule-label" class="text-[11px] text-[#27272A]/70 tabular-nums block">Lunes · 12:00 hrs</span>
+          </div>
+          <div>
+            <span class="block text-[#27272A]/55">Dedicatoria</span>
+            <strong id="drawer-dedication" class="text-sm text-[#27272A] font-editorial italic truncate block">Sin frase</strong>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <button type="button" id="clear-cart-btn" class="text-xs text-[#27272A]/65 hover:text-[#BE185D] underline underline-offset-4 cursor-pointer">Vaciar pedido</button>
+          <div class="text-right">
+            <span class="block text-[11px] uppercase tracking-[0.14em] text-[#27272A]/55">Total</span>
+            <span id="drawer-total" class="font-editorial text-2xl font-medium text-[#27272A] tabular-nums">$0 MXN</span>
+          </div>
+        </div>
+
+        <div>
+          <label for="order-notes" class="block text-xs text-[#27272A]/75 mb-1.5">Notas adicionales (opcional)</label>
+          <input
+            id="order-notes"
+            type="text"
+            maxlength="140"
+            placeholder="Punto de encuentro, referencia o detalle adicional"
+            class="w-full rounded-xl bg-white border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3 py-2 text-sm text-[#27272A] placeholder-[#27272A]/40"
+          >
+        </div>
+
+        <a
+          id="whatsapp-order-btn"
+          href="https://wa.me/527561170294"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] font-semibold text-sm py-3.5 px-5 transition"
+        >
+          Cotizar / Pedir por WhatsApp
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
