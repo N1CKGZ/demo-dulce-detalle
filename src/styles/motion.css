@@ -161,6 +161,26 @@
     border-color: var(--accent-fig-on-dark);
   }
 
+  @media (max-width: 767px) {
+    dialog.drawer-dialog,
+    dialog.sheet-dialog {
+      transform: translateY(100%);
+    }
+
+    dialog.drawer-dialog[open],
+    dialog.sheet-dialog[open] {
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      dialog.drawer-dialog[open],
+      dialog.sheet-dialog[open] {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .scroll-progress {
       animation: none;
