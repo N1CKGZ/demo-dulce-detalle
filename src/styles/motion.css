@@ -1,0 +1,185 @@
+@layer motion {
+  /* Scroll progress hairline */
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--accent-fig);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--scroll-progress));
+    pointer-events: none;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      animation: patisserie-scroll-scale linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes patisserie-scroll-scale {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  /* SplitText line container */
+  .split-line-item {
+    display: block;
+    will-change: transform;
+  }
+
+  /* Subtle photographic lift on hover */
+  .plate-media img {
+    transition: transform 720ms var(--ease-editorial);
+  }
+
+  .vitrina-card:hover .plate-media img {
+    transform: scale(1.035);
+  }
+
+  /* Native dialog and drawer @starting-style choreography */
+  dialog.sheet-dialog {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+    transition:
+      opacity 260ms var(--ease-editorial),
+      transform 320ms var(--ease-editorial),
+      overlay 260ms allow-discrete,
+      display 260ms allow-discrete;
+  }
+
+  dialog.sheet-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog.sheet-dialog[open] {
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+    }
+  }
+
+  dialog.sheet-dialog::backdrop {
+    background-color: color-mix(in oklch, var(--ink-cacao) 54%, transparent);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    transition:
+      opacity 260ms var(--ease-editorial),
+      overlay 260ms allow-discrete,
+      display 260ms allow-discrete;
+  }
+
+  dialog.sheet-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.sheet-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  dialog.drawer-dialog {
+    opacity: 0;
+    transform: translateX(100%);
+    transition:
+      opacity 260ms var(--ease-editorial),
+      transform 360ms var(--ease-editorial),
+      overlay 360ms allow-discrete,
+      display 360ms allow-discrete;
+  }
+
+  dialog.drawer-dialog[open] {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    dialog.drawer-dialog[open] {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+
+  dialog.drawer-dialog::backdrop {
+    background-color: color-mix(in oklch, var(--ink-cacao) 48%, transparent);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition:
+      opacity 260ms var(--ease-editorial),
+      overlay 360ms allow-discrete,
+      display 360ms allow-discrete;
+  }
+
+  dialog.drawer-dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog.drawer-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Directional micro-motion on CTA icons */
+  .btn-icon-nudge svg {
+    transition: transform var(--dur-micro) var(--ease-tactile);
+  }
+
+  .btn-icon-nudge:hover svg {
+    transform: translateX(3px);
+  }
+
+  /* Obrador stage media crossfade */
+  .obrador-stage-frame {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms var(--ease-editorial);
+  }
+
+  .obrador-stage-frame.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .obrador-chapter-list.has-active-tracking .obrador-chapter {
+    opacity: 0.82;
+    transition:
+      opacity var(--dur-ui) var(--ease-editorial),
+      border-color var(--dur-ui) var(--ease-editorial);
+  }
+
+  .obrador-chapter-list.has-active-tracking .obrador-chapter.is-active {
+    opacity: 1;
+    border-color: var(--accent-fig-on-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-progress {
+      animation: none;
+    }
+
+    .plate-media img,
+    dialog.sheet-dialog,
+    dialog.drawer-dialog,
+    dialog.sheet-dialog::backdrop,
+    dialog.drawer-dialog::backdrop,
+    .btn-icon-nudge svg,
+    .obrador-stage-frame,
+    .obrador-chapter {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .vitrina-card:hover .plate-media img {
+      transform: none;
+    }
+  }
+}

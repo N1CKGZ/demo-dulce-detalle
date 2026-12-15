@@ -1,0 +1,98 @@
+{
+  "brand": "Dulce Detalle — Obrador de Pastelería & Repostería de Temporada",
+  "artDirection": "Warm morning patisserie daylight, unbleached linen cloth, speckled stoneware, honest buttercream & crumb texture",
+  "format": "webp",
+  "images": [
+    {
+      "file": "hero-obrador.webp",
+      "path": "./images/hero-obrador.webp",
+      "role": "hero",
+      "aspectRatio": "4:3",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 196672,
+      "quality": 79,
+      "alt": "Pastel artesanal minimalista con crema natural e higos frescos partidos sobre mesa de madera y lino",
+      "source": "https://www.pexels.com/photo/5665465/",
+      "license": "Pexels Free License"
+    },
+    {
+      "file": "cake-tres-leches.webp",
+      "path": "./images/cake-tres-leches.webp",
+      "role": "card",
+      "aspectRatio": "4:3",
+      "width": 1200,
+      "height": 900,
+      "bytes": 60372,
+      "quality": 85,
+      "alt": "Rebanada alta de pastel artesanal de vainilla y crema batida sobre plato de cerámica mate",
+      "source": "https://www.pexels.com/photo/19651060/",
+      "license": "Pexels Free License"
+    },
+    {
+      "file": "cake-chocolate.webp",
+      "path": "./images/cake-chocolate.webp",
+      "role": "card",
+      "aspectRatio": "4:3",
+      "width": 1200,
+      "height": 900,
+      "bytes": 142960,
+      "quality": 85,
+      "alt": "Pastel artesanal de cacao oscuro con ganache sedoso sobre base de cerámica y madera",
+      "source": "https://www.pexels.com/photo/7175441/",
+      "license": "Pexels Free License"
+    },
+    {
+      "file": "cake-bento.webp",
+      "path": "./images/cake-bento.webp",
+      "role": "card",
+      "aspectRatio": "4:3",
+      "width": 1200,
+      "height": 900,
+      "bytes": 34580,
+      "quality": 85,
+      "alt": "Pastel minimalista de celebración con buttercream de vainilla y delicado ribeteado artesanal",
+      "source": "https://www.pexels.com/photo/40341187/",
+      "license": "Pexels Free License"
+    },
+    {
+      "file": "box-degustacion.webp",
+      "path": "./images/box-degustacion.webp",
+      "role": "card",
+      "aspectRatio": "4:3",
+      "width": 1200,
+      "height": 900,
+      "bytes": 84736,
+      "quality": 85,
+      "alt": "Selección artesanal de tartaletas de merengue flameado, choux de vainilla y repostería de vitrina",
+      "source": "https://www.pexels.com/photo/8250338/",
+      "license": "Pexels Free License"
+    },
+    {
+      "file": "obrador-hands.webp",
+      "path": "./images/obrador-hands.webp",
+      "role": "portrait",
+      "aspectRatio": "3:4",
+      "width": 900,
+      "height": 1200,
+      "bytes": 64614,
+      "quality": 85,
+      "alt": "Manos de pastelera alisando crema natural con espátula metálica sobre bizcocho artesanal",
+      "source": "https://www.pexels.com/photo/7966457/",
+      "license": "Pexels Free License"
+    },
+    {
+      "file": "vitrine-studio.webp",
+      "path": "./images/vitrine-studio.webp",
+      "role": "wide",
+      "aspectRatio": "16:9",
+      "width": 1600,
+      "height": 900,
+      "bytes": 143164,
+      "quality": 85,
+      "alt": "Salón luminoso de pastelería y café artesanal con mesas de roble, sillas crema y ventanales con luz matutina",
+      "source": "https://www.pexels.com/photo/16480439/",
+      "license": "Pexels Free License"
+    }
+  ]
+}

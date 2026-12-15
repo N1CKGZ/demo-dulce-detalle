@@ -1,0 +1,5 @@
+node_modules
+dist
+audit-output
+.DS_Store
+*.log

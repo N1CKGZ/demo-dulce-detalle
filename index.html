@@ -1,677 +1,951 @@
-<!DOCTYPE html>
-<html lang="es-MX" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dulce Detalle Repostería | Repostería artesanal y postres</title>
-  <meta name="description" content="Repostería artesanal y postres. Postres hechos en casa para celebrar cualquier momento. Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)">
-  <meta name="theme-color" content="#FFFBF7">
-  <link rel="canonical" href="https://n1ckgz.github.io/demo-dulce-detalle/">
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dulce Detalle — Obrador de Pastelería &amp; Repostería de Temporada</title>
+    <meta
+      name="description"
+      content="Obrador de pastelería artesanal en Chilpancingo: pasteles de vitrina, cajas degustación y pasteles a medida con mantequilla fermentada, cacao de Oaxaca y fruta de estación."
+    />
+    <meta name="theme-color" content="#F7F4EC" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23F7F4EC'/%3E%3Ccircle cx='18' cy='18' r='12' fill='none' stroke='%236B2737' stroke-width='1.8' stroke-dasharray='3.5 2.4'/%3E%3Ccircle cx='18' cy='18' r='6.5' fill='none' stroke='%23261C17' stroke-width='1.4'/%3E%3Ccircle cx='18' cy='18' r='2' fill='%236B2737'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/layout.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/motion.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Dulce Detalle Repostería — Repostería artesanal y postres">
-  <meta property="og:description" content="Postres hechos en casa para celebrar cualquier momento. Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://n1ckgz.github.io/demo-dulce-detalle/">
-  <meta property="og:locale" content="es_MX">
-  <meta property="og:site_name" content="Dulce Detalle Repostería">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Dulce Detalle Repostería — Repostería artesanal y postres">
-  <meta name="twitter:description" content="Postres hechos en casa para celebrar cualquier momento. Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            frambuesa: '#BE185D',
-            crema: '#FFFBF7',
-            pastel: '#F7EFEA',
-            grafito: '#27272A'
-          },
-          fontFamily: {
-            display: ['"Fraunces"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    :root {
-      --color-primario: #BE185D;
-      --color-fondo: #FFFBF7;
-      --color-superficie: #F7EFEA;
-      --color-texto: #27272A;
-    }
-    body {
-      background-color: var(--color-fondo);
-      color: var(--color-texto);
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    }
-    .font-editorial {
-      font-family: "Fraunces", Georgia, serif;
-    }
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-    .pastel-hero-glow {
-      background-image: radial-gradient(circle at 82% 18%, rgba(190, 24, 93, 0.09), transparent 48%),
-        radial-gradient(circle at 12% 72%, rgba(244, 180, 200, 0.16), transparent 46%);
-    }
-    .bakery-scallop-border {
-      background-image: radial-gradient(circle at 10px 0, transparent 7px, rgba(190, 24, 93, 0.16) 7.5px, transparent 8.5px);
-      background-size: 20px 10px;
-      background-repeat: repeat-x;
-    }
-    .reveal-block {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 420ms ease, transform 420ms ease;
-    }
-    .reveal-block.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-block {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-    }
-  </style>
-</head>
-<body class="bg-[#FFFBF7] text-[#27272A] antialiased min-h-screen flex flex-col overflow-x-hidden">
-
-  <!-- Banner demo discreto superior -->
-  <div id="demo-banner" class="bg-[#F7EFEA] border-b border-[#27272A]/10 px-4 py-2 text-xs">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <p id="demo-banner-text" class="text-[#27272A]/80 tracking-wide">Sitio de muestra · ¿Quieres una página así para tu negocio por $399?</p>
-      <a
-        id="demo-banner-cta"
-        href="https://wa.me/527561170294?text=Hola%2C%20vi%20el%20sitio%20de%20muestra%20de%20Dulce%20Detalle%20Reposter%C3%ADa%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD%20para%20mi%20negocio%20por%20%24399."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[#BE185D] hover:text-[#27272A] underline underline-offset-4 font-semibold whitespace-nowrap transition"
-      >
-        Solicitar sitio por WhatsApp
-      </a>
-    </div>
-  </div>
-
-  <!-- Navegación Atelier Pastel -->
-  <header class="sticky top-0 z-30 bg-[#FFFBF7]/95 backdrop-blur-sm border-b border-[#27272A]/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-3 min-w-0 group">
-        <span class="w-9 h-9 rounded-xl bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0 group-hover:border-[#BE185D]/45 transition">
-          <!-- Emblema SVG line-art de pastel artesanal (stroke-width="1.5") -->
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7V4.5M12 2.5c.6.6.6 1.4 0 2-.6-.6-.6-1.4 0-2z"/>
+    <header class="site-header" id="inicio">
+      <div class="container header-inner">
+        <a class="brand-lockup" href="#inicio" aria-label="Dulce Detalle — Inicio">
+          <svg
+            class="brand-emblem"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <circle cx="20" cy="20" r="16.5" stroke="currentColor" stroke-width="1.35" stroke-dasharray="3.4 2.4" />
+            <circle cx="20" cy="20" r="11" stroke="#261C17" stroke-width="1.25" />
+            <path d="M14.5 22.5C15.8 18 18 15.8 20 13.5C22 15.8 24.2 18 25.5 22.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M15.5 24.5H24.5" stroke="#261C17" stroke-width="1.25" stroke-linecap="round" />
+            <circle cx="20" cy="19.5" r="1.6" fill="currentColor" />
           </svg>
-        </span>
-        <span id="nav-nombre" class="font-editorial font-semibold text-base sm:text-lg tracking-tight text-[#27272A] truncate">Dulce Detalle Repostería</span>
-      </a>
+          <span class="brand-text">
+            <span class="brand-name">Dulce Detalle</span>
+            <span class="brand-sub">Obrador de Pastelería</span>
+          </span>
+        </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.14em] text-[#27272A]/70" aria-label="Navegación principal">
-        <a href="#carta" class="hover:text-[#BE185D] transition">Vitrina</a>
-        <a href="#armador" class="hover:text-[#BE185D] transition">Por ocasión</a>
-        <a href="#dedicatoria" class="hover:text-[#BE185D] transition">Estudio Bento</a>
-        <a href="#horarios" class="hover:text-[#BE185D] transition">Horarios y QR</a>
-      </nav>
-    </div>
-  </header>
+        <nav class="desktop-nav" aria-label="Navegación principal">
+          <a class="nav-link" href="#vitrina">Vitrina</a>
+          <a class="nav-link" href="#cotizador">Pastel a medida</a>
+          <a class="nav-link" href="#obrador">Obrador</a>
+          <a class="nav-link" href="#pedidos">Pedidos</a>
+        </nav>
 
-  <main class="flex-1">
-    <!-- Hero con profundidad visual, textura sutil y tarjeta resumen -->
-    <section id="inicio" class="relative overflow-hidden pastel-hero-glow border-b border-[#27272A]/10">
-      <!-- Textura sutil pastel SVG (3%–5% opacidad) -->
-      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.045] text-[#BE185D]" aria-hidden="true">
-        <defs>
-          <pattern id="atelier-dots" width="48" height="48" patternUnits="userSpaceOnUse">
-            <circle cx="12" cy="12" r="1.4" fill="currentColor"/>
-            <circle cx="36" cy="36" r="1.1" fill="currentColor"/>
-            <path d="M36 10l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z" fill="none" stroke="currentColor" stroke-width="1"/>
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#atelier-dots)"/>
-      </svg>
+        <div class="header-actions">
+          <button
+            type="button"
+            class="tray-trigger"
+            id="header-tray-btn"
+            aria-label="Abrir charola de pedido, 0 artículos"
+          >
+            <i data-lucide="shopping-bag" width="18" height="18"></i>
+            <span>Charola</span>
+            <span class="tray-badge" id="header-tray-count" data-empty="true">0</span>
+          </button>
 
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <!-- Columna izquierda: narrativa editorial y CTAs -->
-          <div class="lg:col-span-7 space-y-6">
-            <!-- Badge editorial + Emblema SVG line-art abierto/cerrado (cero semáforo circular) -->
-            <div id="status-indicator" class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/90 border border-[#BE185D]/20 shadow-sm text-sm text-[#27272A]" aria-live="polite">
-              <span id="status-icon-wrap" class="inline-flex items-center justify-center text-[#BE185D]" aria-hidden="true">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 7V4.5"/>
-                </svg>
-              </span>
-              <span id="status-editorial-text" class="tabular-nums font-medium">Consultando horario…</span>
+          <button
+            type="button"
+            class="btn-icon mobile-menu-trigger"
+            id="mobile-menu-btn"
+            aria-label="Abrir menú de navegación"
+            aria-controls="mobile-nav-dialog"
+            aria-expanded="false"
+          >
+            <i data-lucide="menu" width="20" height="20"></i>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="contenido-principal">
+      <!-- 1. Immediate Editorial Hero -->
+      <section class="hero-section band-linen" aria-labelledby="hero-heading">
+        <div class="container hero-grid">
+          <div class="hero-editorial">
+            <h1 id="hero-heading" data-split-hero>
+              Pastelería de temporada horneada cada mañana.
+            </h1>
+
+            <p class="hero-lead">
+              Trabajamos en tirajes cortos con mantequilla fermentada, cacao criollo de Oaxaca,
+              vaina entera de Papantla y fruta fresca de estación. Recoge directo en vitrina o
+              programa tu pastel a medida con anticipación real de horno.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-icon-nudge" href="#vitrina">
+                <span>Explorar vitrina</span>
+                <i data-lucide="arrow-right" width="17" height="17"></i>
+              </a>
+              <a class="btn btn-secondary" href="#cotizador">Diseñar pastel a medida</a>
             </div>
 
-            <div class="space-y-4">
-              <p class="text-[11px] uppercase tracking-[0.2em] text-[#BE185D] font-semibold">Atelier Pastel &amp; Vitrina de Casa</p>
-              <h1 id="hero-nombre" class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-[#27272A] leading-[1.06]">
-                Dulce Detalle Repostería
-              </h1>
-              <p id="hero-eslogan" class="text-base sm:text-xl text-[#27272A]/80 max-w-2xl leading-relaxed">
-                Postres hechos en casa para celebrar cualquier momento.
+            <div class="hero-ledger" aria-label="Datos del obrador">
+              <div class="ledger-cell">
+                <span class="ledger-value">06:00 h</span>
+                <span class="ledger-label">Primer horneado diario de martes a domingo</span>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-value">48 h / 72 h</span>
+                <span class="ledger-label">Anticipación clara para pasteles de 1 o 2 pisos</span>
+              </div>
+              <div class="ledger-cell">
+                <span class="ledger-value">4 °C</span>
+                <span class="ledger-label">Cadena fría hasta la mesa o entrega a domicilio</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-plate-wrap">
+            <div class="hero-plate" data-hero-plate>
+              <img
+                src="./images/hero-obrador.webp"
+                alt="Mesa de trabajo del obrador Dulce Detalle con pasteles artesanales recién terminados, higos frescos y utensilios de pastelería"
+                width="1600"
+                height="1200"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="plate-caption">
+              <span>Vitrina de temporada · Masa madre dulce y compotas cocidas en cobre</span>
+              <span class="spec-mono">Lote diario</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 2. Seasonal Vitrina & Tasting Boxes -->
+      <section class="band band-oat" id="vitrina" aria-labelledby="vitrina-heading">
+        <div class="container">
+          <div class="section-intro">
+            <h2 id="vitrina-heading">Vitrina del día y cajas degustación</h2>
+            <p class="section-intro-copy">
+              Cada pieza indica con transparencia si sale de nuestra vitrina hoy o requiere 24 a
+              48 horas de obrador. Agrega a tu charola y el calendario calculará tu fecha válida
+              de entrega.
+            </p>
+          </div>
+
+          <div class="vitrina-toolbar">
+            <div class="filter-bar" id="vitrina-filter-bar" role="group" aria-label="Filtrar vitrina por categoría"></div>
+            <span class="vitrina-count" id="vitrina-count" aria-live="polite">8 piezas</span>
+          </div>
+
+          <p class="sr-only" id="vitrina-live" aria-live="polite"></p>
+          <div class="vitrina-grid" id="vitrina-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Signature Feature #1: Interactive Custom Cake Builder & Live Dedication Preview -->
+      <section class="band band-linen" id="cotizador" aria-labelledby="cotizador-heading">
+        <div class="container">
+          <div class="section-intro">
+            <h2 id="cotizador-heading">Diseña tu pastel a medida</h2>
+            <p class="section-intro-copy">
+              Elige porciones, bizcocho, relleno, cobertura y escribe tu dedicatoria. El precio,
+              el diámetro real, el peso aproximado y el tiempo de horno se actualizan al momento.
+            </p>
+          </div>
+
+          <div class="builder-layout">
+            <div class="builder-controls">
+              <fieldset class="builder-fieldset">
+                <legend class="builder-legend">
+                  <span class="step-num">01</span>
+                  <span>Invitados y formato</span>
+                </legend>
+                <div class="option-grid-2" id="builder-sizes"></div>
+              </fieldset>
+
+              <fieldset class="builder-fieldset">
+                <legend class="builder-legend">
+                  <span class="step-num">02</span>
+                  <span>Bizcocho</span>
+                </legend>
+                <div class="option-grid-2" id="builder-sponges"></div>
+              </fieldset>
+
+              <fieldset class="builder-fieldset">
+                <legend class="builder-legend">
+                  <span class="step-num">03</span>
+                  <span>Relleno de temporada</span>
+                </legend>
+                <div class="option-grid-2" id="builder-fillings"></div>
+              </fieldset>
+
+              <fieldset class="builder-fieldset">
+                <legend class="builder-legend">
+                  <span class="step-num">04</span>
+                  <span>Cobertura y acabado</span>
+                </legend>
+                <div class="option-grid-3" id="builder-frostings"></div>
+              </fieldset>
+
+              <fieldset class="builder-fieldset">
+                <legend class="builder-legend">
+                  <span class="step-num">05</span>
+                  <span>Dedicatoria escrita a mano</span>
+                </legend>
+                <div class="dedication-box">
+                  <label class="sr-only" for="builder-dedication">Texto de la dedicatoria</label>
+                  <input
+                    id="builder-dedication"
+                    class="field-input"
+                    type="text"
+                    maxlength="36"
+                    placeholder="Ej. Feliz cumpleaños, Sofía"
+                    autocomplete="off"
+                  />
+                  <div class="dedication-meta-row">
+                    <span>Trazada con manga fina en el tono de tu cobertura</span>
+                    <span class="spec-mono" id="builder-char-count">0/36</span>
+                  </div>
+                  <div class="preset-row" id="builder-presets" aria-label="Frases sugeridas"></div>
+                </div>
+              </fieldset>
+            </div>
+
+            <aside class="builder-stage-col" aria-label="Vista previa y resumen del pastel personalizado">
+              <div class="cake-preview-card">
+                <div class="preview-header">
+                  <h3>Boceto de obrador</h3>
+                  <span class="tier-indicator" id="preview-tier-badge" hidden>2 pisos · 72 h</span>
+                </div>
+
+                <div class="cake-canvas-stage">
+                  <svg
+                    class="cake-svg-preview"
+                    viewBox="0 0 280 280"
+                    xmlns="http://www.w3.org/2000/svg"
+                    role="img"
+                    aria-label="Vista previa ilustrada del pastel personalizado con cobertura, listón y dedicatoria"
+                  >
+                    <!-- Linen ceramic cake stand plate -->
+                    <circle cx="140" cy="140" r="126" fill="#FBF9F4" stroke="#D8CEBE" stroke-width="1.5" />
+                    <circle cx="140" cy="140" r="116" fill="none" stroke="#E5DEC9" stroke-width="1" stroke-dasharray="2 3" />
+
+                    <!-- Outer frosting body & piped scalloped edge -->
+                    <circle id="cake-svg-rim" cx="140" cy="140" r="98" fill="#E8DFCE" />
+                    <circle
+                      id="cake-svg-piping"
+                      cx="140"
+                      cy="140"
+                      r="94"
+                      fill="none"
+                      stroke="#E8DFCE"
+                      stroke-width="6"
+                      stroke-dasharray="4 7"
+                      stroke-linecap="round"
+                    />
+                    <circle id="cake-svg-surface" cx="140" cy="140" r="90" fill="#F7F2E7" />
+
+                    <!-- Subtle inner 2nd tier outline (visible when 35-40 guests selected) -->
+                    <circle
+                      id="cake-svg-tier2"
+                      cx="140"
+                      cy="140"
+                      r="65"
+                      fill="#F7F2E7"
+                      stroke="#E8DFCE"
+                      stroke-width="2.5"
+                      style="opacity: 0; transition: opacity 280ms ease;"
+                    />
+
+                    <!-- Botanical accent sprig -->
+                    <path
+                      d="M112 88 C122 80, 134 79, 140 83 C146 79, 158 80, 168 88"
+                      fill="none"
+                      stroke="#4E6248"
+                      stroke-width="1.3"
+                      stroke-linecap="round"
+                      opacity="0.78"
+                    />
+                    <circle cx="140" cy="83" r="2.6" fill="#6B2737" opacity="0.82" />
+
+                    <!-- Live piped dedication script -->
+                    <text
+                      id="cake-svg-line1"
+                      class="cake-script-text"
+                      x="140"
+                      y="132"
+                      text-anchor="middle"
+                      fill="#6B2737"
+                    >
+                      Feliz cumpleaños,
+                    </text>
+                    <text
+                      id="cake-svg-line2"
+                      class="cake-script-text"
+                      x="140"
+                      y="151"
+                      text-anchor="middle"
+                      fill="#6B2737"
+                    >
+                      Sofía
+                    </text>
+
+                    <!-- Cotton baker's ribbon accent on lower rim -->
+                    <g id="cake-svg-ribbon" stroke="#6B2737" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M126 236 C133 230, 138 232, 140 236 C142 232, 147 230, 154 236" />
+                      <path d="M140 236 L132 252" />
+                      <path d="M140 236 L148 252" />
+                    </g>
+                  </svg>
+
+                  <div class="layer-swatch-strip" aria-label="Combinación de capas seleccionada">
+                    <div class="layer-pill">
+                      <span class="choice-swatch" id="preview-swatch-sponge" aria-hidden="true"></span>
+                      <span id="preview-label-sponge">Vainilla de Papantla</span>
+                    </div>
+                    <div class="layer-pill">
+                      <span class="choice-swatch" id="preview-swatch-filling" aria-hidden="true"></span>
+                      <span id="preview-label-filling">Compota de higo</span>
+                    </div>
+                    <div class="layer-pill">
+                      <span class="choice-swatch" id="preview-swatch-frosting" aria-hidden="true"></span>
+                      <span id="preview-label-frosting">Mascarpone natural</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="preview-specs">
+                  <div class="spec-item">
+                    <span class="spec-label">Porciones</span>
+                    <span class="spec-val" id="preview-spec-guests">12–15 personas</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">Diámetro real</span>
+                    <span class="spec-val" id="preview-spec-diameter">18 cm</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">Peso aproximado</span>
+                    <span class="spec-val" id="preview-spec-weight">1.65 kg</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">Tiempo de horno</span>
+                    <span class="spec-val" id="preview-spec-lead">48 h mínimo</span>
+                  </div>
+                </div>
+
+                <div class="preview-price-row">
+                  <span class="spec-label">Precio estimado</span>
+                  <span class="preview-price-total" id="preview-price-total">$640 MXN</span>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="builder-add-btn">
+                  <i data-lucide="plus" width="17" height="17"></i>
+                  <span>Agregar pastel personalizado al pedido</span>
+                </button>
+
+                <p class="builder-feedback" id="builder-feedback" aria-live="polite"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Artisanal Obrador Story & Craft Chapter (Warm Dark Cacao Band) -->
+      <section class="band band-cacao" id="obrador" aria-labelledby="obrador-heading">
+        <div class="container">
+          <div class="section-intro">
+            <h2 id="obrador-heading">El obrador: oficio, fuego suave e ingredientes con nombre</h2>
+            <p class="section-intro-copy">
+              No usamos premezclas, saborizantes artificiales ni betunes vegetales. Cada pastel se
+              construye en tres tiempos: fermentación, cocción en frío de rellenos y terminado el
+              mismo día de entrega.
+            </p>
+          </div>
+
+          <div class="obrador-grid">
+            <div class="obrador-sticky-visual">
+              <div class="obrador-stage-box">
+                <div class="obrador-stage-frame is-active" data-obrador-media>
+                  <img
+                    src="./images/obrador-hands.webp"
+                    alt="Manos de pastelera espolvoreando harina y alisando betún artesanal sobre mesa de mármol y madera"
+                    width="900"
+                    height="1200"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="obrador-stage-frame" data-obrador-media>
+                  <img
+                    src="./images/cake-chocolate.webp"
+                    alt="Detalle de pastel de cacao oaxaqueño 70% con cubierta de ganache oscuro brillante"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="obrador-stage-frame" data-obrador-media>
+                  <img
+                    src="./images/cake-tres-leches.webp"
+                    alt="Pastel artesanal recién terminado con crema de mascarpone y fruta de estación"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              <div class="obrador-stage-meta">
+                <span data-obrador-caption>Amasado, fermentación y batido en frío</span>
+                <span class="spec-mono" data-obrador-counter>01 / 03</span>
+              </div>
+              <div class="obrador-progress-track" aria-hidden="true">
+                <div class="obrador-progress-fill" data-obrador-progress></div>
+              </div>
+            </div>
+
+            <div class="obrador-chapter-list">
+              <article
+                class="obrador-chapter"
+                data-obrador-step
+                data-caption="Amasado, fermentación y batido en frío"
+              >
+                <span class="obrador-chapter-num">BASE Y MIGA</span>
+                <h3>Mantequilla fermentada y reposo controlado</h3>
+                <p>
+                  Horneamos nuestros bizcochos con 24 horas de antelación para que la miga asiente
+                  su humedad natural antes del armado. Usamos huevo fresco de granja local y
+                  azúcar mascabado suave para evitar empalagos.
+                </p>
+              </article>
+
+              <article
+                class="obrador-chapter"
+                data-obrador-step
+                data-caption="Cacao de Oaxaca 70% y fruta cocida en cobre"
+              >
+                <span class="obrador-chapter-num">ORIGEN DEL SABOR</span>
+                <h3>Cacao criollo de la Sierra Sur y fruta de estación</h3>
+                <p>
+                  Emulsionamos ganache con cobertura 70 % de productores oaxaqueños, infusionamos
+                  vaina entera de Papantla en leche tibia y cocemos nuestras compotas de higo y
+                  zarzamora en cazos pequeños sin espesantes comerciales.
+                </p>
+              </article>
+
+              <article
+                class="obrador-chapter"
+                data-obrador-step
+                data-caption="Terminado a mano y conservación a 4 °C"
+              >
+                <span class="obrador-chapter-num">ACABADO Y CADENA FRÍA</span>
+                <h3>Decorado a mano la mañana de tu evento</h3>
+                <p>
+                  Ningún pastel pasa días en congelación. La cobertura de mascarpone o merengue
+                  suizo y la dedicatoria trazada a pulso se aplican horas antes de la recolección
+                  para garantizar textura limpia y fresca al corte.
+                </p>
+              </article>
+
+              <div class="provenance-list" aria-label="Proveedores e ingredientes">
+                <div class="provenance-item">
+                  <strong>Cacao 70 %</strong>
+                  <span>Tostado medio · Sierra Sur, Oaxaca</span>
+                </div>
+                <div class="provenance-item">
+                  <strong>Vainilla entera</strong>
+                  <span>Vaina curada · Papantla, Veracruz</span>
+                </div>
+                <div class="provenance-item">
+                  <strong>Mantequilla de rancho</strong>
+                  <span>84 % materia grasa · Fermentación lenta</span>
+                </div>
+                <div class="provenance-item">
+                  <strong>Pistache y almendra</strong>
+                  <span>Tostados y molidos semanalmente en casa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figure class="obrador-wide-plate">
+            <div class="obrador-wide-frame" data-curtain>
+              <img
+                src="./images/vitrine-studio.webp"
+                alt="Interior cálido del obrador y vitrina refrigerada de Dulce Detalle con luz natural de mañana"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="obrador-stage-meta">
+              <span>Mostrador y vitrina refrigerada en Colonia Universal</span>
+              <span class="spec-mono">Mar–Dom</span>
+            </figcaption>
+          </figure>
+
+          <div class="chef-stories-grid">
+            <div class="chef-card">
+              <span class="chef-role">CHEF PASTELERA · FUNDADORA</span>
+              <h3>Camila Duarte</h3>
+              <p>
+                Tras once años en panaderías de masa madre y cuartos fríos de Ciudad de México y
+                Oaxaca, Camila abrió Dulce Detalle para trabajar pastelería honesta en formato de
+                barrio: recetas balanceadas en azúcar, fruta real y porciones generosas pensadas
+                para sobremesas largas.
+              </p>
+              <p>
+                Cada semana revisa personalmente los lotes de fruta del mercado central para
+                ajustar las compotas y las piezas de la caja degustación.
               </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#carta"
-                class="inline-flex items-center gap-2 rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] text-sm font-semibold px-5 py-3 shadow-sm transition"
-              >
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
-                </svg>
-                <span>Ver vitrina de postres</span>
-              </a>
-              <a
-                href="#dedicatoria"
-                class="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-[#FDF2F6] active:scale-95 border border-[#BE185D]/30 text-[#27272A] text-sm font-semibold px-5 py-3 transition"
-              >
-                <svg class="w-4 h-4 text-[#BE185D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/>
-                </svg>
-                <span>Dedicatoria en Pastel Bento</span>
-              </a>
+            <div class="stories-stack" aria-label="Historias de celebraciones">
+              <blockquote class="story-quote">
+                <p>
+                  “Encargamos el pastel de dos pisos de limón con amapola y crema de pistache para
+                  la comida civil de mi hermana. Llegó frío, impecable y ninguno de los treinta y
+                  cinco invitados dejó una miga en el plato.”
+                </p>
+                <footer>— Valeria Mendoza Morales · Comida civil, octubre</footer>
+              </blockquote>
+
+              <blockquote class="story-quote">
+                <p>
+                  “Llevo tres cumpleaños pidiendo el tres leches de vainilla de Papantla y la caja
+                  degustación para la oficina. Me tranquiliza saber desde el calendario qué día
+                  exacto sale del horno sin andar adivinando por mensajes.”
+                </p>
+                <footer>— Rodrigo Salgado Ortiz · Cumpleaños familiar, noviembre</footer>
+              </blockquote>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Columna derecha: Tarjeta resumen estilo caja de repostería -->
-          <div class="lg:col-span-5">
-            <div class="rounded-2xl bg-white/95 border border-[#BE185D]/20 shadow-md p-6 sm:p-7 space-y-5 relative">
-              <div class="border border-dashed border-[#BE185D]/25 rounded-xl p-4 sm:p-5 bg-[#FFFBF7] space-y-4">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="space-y-1">
-                    <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Vitrina en Chilpancingo</p>
-                    <p class="font-editorial text-xl font-medium text-[#27272A]">Pedidos y entregas</p>
-                  </div>
-                  <span class="w-10 h-10 rounded-xl bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v7M9.5 10h5c1.5 3.5 1 7.5-2.5 10.5C8.5 17.5 8 13.5 9.5 10z"/>
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v10.5"/>
-                    </svg>
-                  </span>
+      <!-- 5. Signature Feature #2: Smart Oven Lead-Time Delivery & Pickup Calendar -->
+      <section class="band band-oat" id="pedidos" aria-labelledby="pedidos-heading">
+        <div class="container">
+          <div class="section-intro">
+            <h2 id="pedidos-heading">Calendario de horno y confirmación de pedido</h2>
+            <p class="section-intro-copy">
+              El calendario bloquea automáticamente los lunes cerrados, los cortes pasados del día
+              y las fechas incompatibles con el tiempo real de horneado de tu charola.
+            </p>
+          </div>
+
+          <div class="orders-grid">
+            <!-- Left: Synchronized Order Tray Summary -->
+            <div class="order-panel" aria-label="Resumen de tu charola">
+              <div class="preview-header">
+                <h3>Tu charola</h3>
+                <span class="spec-mono">Precios en MXN</span>
+              </div>
+
+              <div class="tray-list" id="order-tray-list"></div>
+
+              <div class="order-totals">
+                <div class="total-line">
+                  <span>Subtotal</span>
+                  <span class="spec-mono" id="order-subtotal">$0 MXN</span>
                 </div>
-
-                <div class="space-y-2.5 text-sm border-t border-[#27272A]/10 pt-3">
-                  <div>
-                    <p class="text-[11px] uppercase tracking-[0.14em] text-[#27272A]/55">Ubicación y modalidad</p>
-                    <p id="hero-direccion" class="text-[#27272A]/90 mt-0.5 leading-snug">Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)</p>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 text-xs tabular-nums text-[#27272A]/80">
-                    <div class="rounded-lg bg-[#F7EFEA] px-3 py-2 border border-[#27272A]/10">
-                      <span class="block text-[10px] uppercase tracking-wider text-[#BE185D] font-semibold">Lun a Sáb</span>
-                      <span>9:00 AM - 7:00 PM</span>
-                    </div>
-                    <div class="rounded-lg bg-[#F7EFEA] px-3 py-2 border border-[#27272A]/10">
-                      <span class="block text-[10px] uppercase tracking-wider text-[#BE185D] font-semibold">Domingo</span>
-                      <span>10:00 AM - 3:00 PM</span>
-                    </div>
-                  </div>
+                <div class="total-line" id="order-delivery-row" hidden>
+                  <span>Entrega refrigerada (zona centro / Universal)</span>
+                  <span class="spec-mono" id="order-delivery-fee">$65 MXN</span>
                 </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#27272A]/10">
-                  <a
-                    href="https://maps.google.com/?q=Chilpancingo+Guerrero"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-xs font-semibold text-[#BE185D] hover:text-[#27272A] underline underline-offset-4 transition"
-                  >
-                    Abrir Google Maps
-                  </a>
-                  <a
-                    href="https://wa.me/527561170294"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-[#27272A] hover:bg-[#BE185D] active:scale-95 text-[#FFFBF7] text-xs font-semibold px-3.5 py-2 tabular-nums transition"
-                  >
-                    <span>WhatsApp 756 117 0294</span>
-                  </a>
+                <div class="total-line total-line--grand">
+                  <span>Total estimado</span>
+                  <span class="tabular" id="order-total">$0 MXN</span>
+                </div>
+                <div class="total-line" id="order-deposit-row" hidden>
+                  <span>Anticipo 50 % para apartar horno</span>
+                  <span class="spec-mono" id="order-deposit-amount">$0 MXN</span>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Divisor decorativo estilo caja de repostería -->
-      <div class="h-2.5 w-full bakery-scallop-border" aria-hidden="true"></div>
-    </section>
+            <!-- Right: Smart Calendar + Pickup/Delivery + Customer Details -->
+            <div class="order-panel" aria-label="Programación de fecha, hora y datos de entrega">
+              <div class="lead-notice" id="calendar-lead-notice" aria-live="polite"></div>
 
-    <!-- Franja temática representativa (atributos reales de cliente.json) -->
-    <section aria-label="Resumen del servicio" class="bg-[#F7EFEA] border-b border-dashed border-[#BE185D]/25">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-xs sm:text-sm">
-          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M5 19v-5a2 2 0 012-2h10a2 2 0 012 2v5M7 12V9a2 2 0 012-2h6a2 2 0 012 2v3"/>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <p class="font-semibold text-[#27272A] truncate">3 líneas en vitrina</p>
-              <p class="text-[11px] text-[#27272A]/65 truncate">Pasteles, individuales y cajas</p>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2M12 21a9 9 0 100-18 9 9 0 000 18z"/>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <p class="font-semibold text-[#27272A] truncate">Abierto toda la semana</p>
-              <p class="text-[11px] text-[#27272A]/65 truncate tabular-nums">Lun-Sáb 9-19 · Dom 10-15</p>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"/>
-                <circle cx="12" cy="11" r="2"/>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <p class="font-semibold text-[#27272A] truncate">Entregas flexibles</p>
-              <p class="text-[11px] text-[#27272A]/65 truncate">Punto medio y domicilio</p>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-[#FFFBF7]/90 border border-[#27272A]/10 px-3.5 py-3 flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-[#FDF2F6] border border-[#BE185D]/20 flex items-center justify-center text-[#BE185D] shrink-0" aria-hidden="true">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9zM3 7h18v3H3V7zM12 7v13"/>
-              </svg>
-            </span>
-            <div class="min-w-0">
-              <p class="font-semibold text-[#27272A] truncate">Col. Universal</p>
-              <p class="text-[11px] text-[#27272A]/65 truncate">Chilpancingo, Gro.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Vitrina / Catálogo con medallones SVG únicos, badges literales y selectores -->
-    <section id="carta" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[#27272A]/12">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.18em] text-[#BE185D] font-semibold">Vitrina de Casa</p>
-          <h2 class="font-editorial text-2xl sm:text-4xl font-medium text-[#27272A] mt-1">Pasteles, porciones y cajas</h2>
-        </div>
-        <p id="catalog-count" class="text-xs font-medium text-[#27272A]/70 bg-[#F7EFEA] border border-[#27272A]/10 rounded-lg px-3 py-1.5 tabular-nums w-fit">6 opciones</p>
-      </div>
-
-      <!-- Chips de categoría interactivos con micro-íconos SVG -->
-      <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto py-4" role="tablist" aria-label="Categorías de la vitrina">
-        <button type="button" data-category="Todos" role="tab" aria-selected="true" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#BE185D] bg-[#BE185D] text-[#FFFBF7] text-xs sm:text-sm font-semibold whitespace-nowrap cursor-pointer active:scale-95 transition">Todos</button>
-        <button type="button" data-category="Pasteles" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#27272A]/15 bg-white text-[#27272A]/80 hover:border-[#BE185D]/50 text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer active:scale-95 transition">Pasteles</button>
-        <button type="button" data-category="Postres Individuales" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#27272A]/15 bg-white text-[#27272A]/80 hover:border-[#BE185D]/50 text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer active:scale-95 transition">Postres Individuales</button>
-        <button type="button" data-category="Cajas de Regalo" role="tab" aria-selected="false" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#27272A]/15 bg-white text-[#27272A]/80 hover:border-[#BE185D]/50 text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer active:scale-95 transition">Cajas de Regalo</button>
-      </div>
-
-      <!-- Contenedor dinámico del catálogo -->
-      <div id="menu-sections" class="mt-4 space-y-10"></div>
-    </section>
-
-    <!-- Apartado: Armador por Ocasión / Porciones (100 % contra cliente.json) -->
-    <section id="armador" class="bg-[#F7EFEA] border-t border-b border-[#27272A]/12 reveal-block is-visible">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 space-y-7">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#27272A]/12">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.18em] text-[#BE185D] font-semibold">Armador por Ocasión / Porciones</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#27272A] mt-1">Combinaciones directas según tu momento</h2>
-          </div>
-          <p class="text-xs text-[#27272A]/70">Precios reales de vitrina sin cargos ni descuentos inventados</p>
-        </div>
-
-        <div id="occasion-builder-root" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Selector de los 3 escenarios reales -->
-          <div class="lg:col-span-5 space-y-3" role="group" aria-label="Escenarios por ocasión">
-            <button type="button" data-occasion-id="antojo" aria-pressed="true" class="w-full text-left rounded-2xl border border-[#BE185D] bg-white p-4 shadow-sm transition active:scale-95 cursor-pointer">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-editorial text-lg font-medium text-[#27272A]">Antojo individual</span>
-                <span class="tabular-nums text-xs font-semibold text-[#BE185D] bg-[#FDF2F6] px-2.5 py-1 rounded-lg">$110 MXN</span>
+              <div class="field-group">
+                <span class="field-label">Modalidad</span>
+                <div class="mode-switch" role="group" aria-label="Modalidad de entrega">
+                  <button type="button" class="choice-card" id="mode-pickup-btn" aria-pressed="true">
+                    <span class="choice-title">Recoger en obrador</span>
+                    <span class="choice-note">Sin costo · Calle Abasolo 48</span>
+                  </button>
+                  <button type="button" class="choice-card" id="mode-delivery-btn" aria-pressed="false">
+                    <span class="choice-title">Entrega refrigerada</span>
+                    <span class="choice-note">+$65 MXN · Zona centro y Universal</span>
+                  </button>
+                </div>
               </div>
-              <p class="text-xs text-[#27272A]/70 mt-1">Flan Napolitano Individual + Rebanada de Cheesecake de Zarzamora</p>
-            </button>
 
-            <button type="button" data-occasion-id="detalle" aria-pressed="false" class="w-full text-left rounded-2xl border border-[#27272A]/15 bg-white/80 hover:border-[#BE185D]/50 p-4 transition active:scale-95 cursor-pointer">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-editorial text-lg font-medium text-[#27272A]">Detalle para 2 a 4 personas</span>
-                <span class="tabular-nums text-xs font-semibold text-[#27272A]/80 bg-[#F7EFEA] px-2.5 py-1 rounded-lg">$310 MXN</span>
+              <div class="field-group">
+                <span class="field-label">Fecha disponible de entrega o recolección</span>
+                <div class="calendar-days-grid" id="calendar-days-grid" role="group" aria-label="Fechas disponibles"></div>
               </div>
-              <p class="text-xs text-[#27272A]/70 mt-1">Mini Pastel Bento + Caja de 6 Fresas con Chocolate</p>
-            </button>
 
-            <button type="button" data-occasion-id="celebracion" aria-pressed="false" class="w-full text-left rounded-2xl border border-[#27272A]/15 bg-white/80 hover:border-[#BE185D]/50 p-4 transition active:scale-95 cursor-pointer">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-editorial text-lg font-medium text-[#27272A]">Celebración 10 personas</span>
-                <span class="tabular-nums text-xs font-semibold text-[#27272A]/80 bg-[#F7EFEA] px-2.5 py-1 rounded-lg">$500 MXN</span>
+              <div class="field-group">
+                <span class="field-label">Horario disponible</span>
+                <div class="slots-grid" id="calendar-slots-grid" role="group" aria-label="Horarios disponibles"></div>
               </div>
-              <p class="text-xs text-[#27272A]/70 mt-1">Pastel Tres Leches (10 personas) + Caja de 6 Cupcakes Decorados</p>
-            </button>
-          </div>
 
-          <!-- Detalle matemático y variantes reales del escenario elegido -->
-          <div id="occasion-detail-panel" class="lg:col-span-7 rounded-2xl border border-[#BE185D]/25 bg-[#FFFBF7] p-6 shadow-sm flex flex-col justify-between space-y-5">
-            <!-- Renderizado dinámico por app.js -->
-          </div>
-        </div>
-      </div>
-    </section>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="order-customer-name">Tu nombre *</label>
+                  <input
+                    id="order-customer-name"
+                    class="field-input"
+                    type="text"
+                    placeholder="Nombre y apellido"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="order-customer-phone">Teléfono (opcional)</label>
+                  <input
+                    id="order-customer-phone"
+                    class="field-input"
+                    type="tel"
+                    placeholder="Ej. 747 123 4567"
+                    autocomplete="tel"
+                  />
+                </div>
+              </div>
 
-    <!-- Estudio de Dedicatoria con Pastel Bento SVG en vivo, Entrega y Horario -->
-    <section id="dedicatoria" class="bg-[#FFFBF7] reveal-block is-visible">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-14 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#27272A]/12">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.18em] text-[#BE185D] font-semibold">Estudio de Dedicatoria y Entrega</p>
-            <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#27272A] mt-1">Dibuja tu frase en el Pastel Bento y agenda tu entrega</h2>
-          </div>
-          <p class="text-xs text-[#27272A]/65">Col. Universal, Chilpancingo, Gro.</p>
-        </div>
+              <div class="field-group" id="delivery-address-group" hidden>
+                <label class="field-label" for="order-delivery-address">Dirección de entrega y referencias *</label>
+                <input
+                  id="order-delivery-address"
+                  class="field-input"
+                  type="text"
+                  placeholder="Calle, número, colonia y color de fachada o entre calles"
+                  autocomplete="street-address"
+                />
+              </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Controles de dedicatoria, modalidad de entrega y día/horario -->
-          <div class="lg:col-span-7 rounded-2xl border border-[#27272A]/15 bg-white p-6 shadow-sm space-y-5">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <label for="dedication-input" class="block text-[11px] uppercase tracking-[0.14em] text-[#27272A]/65 font-semibold">
-                  Frase corta opcional (para Mini Pastel Bento)
+              <div class="field-group">
+                <label class="field-label" for="order-allergen-note">
+                  Nota de alérgenos o indicaciones especiales
                 </label>
-                <span id="dedication-counter" class="text-[11px] text-[#27272A]/60 tabular-nums">0/45</span>
+                <textarea
+                  id="order-allergen-note"
+                  class="field-textarea"
+                  rows="2"
+                  placeholder="Ej. Sin frutos secos en la decoración, vela numérica o entrega en recepción."
+                ></textarea>
               </div>
-              <input
-                id="dedication-input"
-                type="text"
-                maxlength="45"
-                placeholder="Ej. Feliz cumpleaños, Sofía"
-                class="w-full rounded-xl bg-[#FFFBF7] border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3.5 py-2.5 text-sm text-[#27272A] placeholder-[#27272A]/40"
-              >
-              <p class="text-xs text-[#27272A]/60">Si la dejas en blanco, tu pedido viajará sin dedicatoria escrita.</p>
-            </div>
 
-            <div class="pt-4 border-t border-[#27272A]/10 space-y-2.5">
-              <p class="text-[11px] uppercase tracking-[0.14em] text-[#27272A]/65 font-semibold">Modalidad de entrega</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Modalidad de entrega">
-                <button
-                  type="button"
-                  data-delivery-mode="Punto medio"
-                  aria-pressed="true"
-                  class="rounded-xl px-4 py-3 text-left border border-[#BE185D] bg-[#FDF2F6] text-[#27272A] transition active:scale-95 cursor-pointer"
-                >
-                  <span class="block text-sm font-semibold">Punto medio</span>
-                  <span class="block text-xs text-[#27272A]/65 mt-0.5">Entrega acordada en Chilpancingo</span>
+              <p class="form-error" id="order-form-error" role="alert" aria-live="assertive"></p>
+
+              <div class="order-actions-row">
+                <button type="button" class="btn btn-primary" id="order-review-btn">
+                  <i data-lucide="calendar-clock" width="17" height="17"></i>
+                  <span>Revisar y generar comprobante</span>
                 </button>
-                <button
-                  type="button"
-                  data-delivery-mode="Domicilio"
-                  aria-pressed="false"
-                  class="rounded-xl px-4 py-3 text-left border border-[#27272A]/20 bg-[#FFFBF7] text-[#27272A]/80 hover:border-[#BE185D]/60 transition active:scale-95 cursor-pointer"
-                >
-                  <span class="block text-sm font-semibold">Domicilio</span>
-                  <span class="block text-xs text-[#27272A]/65 mt-0.5">Entrega directa a tu dirección</span>
+                <button type="button" class="btn btn-secondary" id="order-direct-wa-btn">
+                  <i data-lucide="send" width="16" height="16"></i>
+                  <span>Enviar por WhatsApp</span>
                 </button>
               </div>
-            </div>
-
-            <div class="pt-4 border-t border-[#27272A]/10 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-[11px] uppercase tracking-[0.14em] text-[#27272A]/65 font-semibold">Día y hora sugerida de entrega</p>
-                <span id="schedule-range-hint" class="text-[11px] text-[#BE185D] font-medium tabular-nums">Lun–Sáb: 09:00 a 19:00</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="schedule-day" class="block text-xs text-[#27272A]/70 mb-1">Día de entrega</label>
-                  <select id="schedule-day" class="w-full rounded-xl bg-[#FFFBF7] border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3 py-2.5 text-sm text-[#27272A]">
-                    <option value="1">Lunes (9:00 AM - 7:00 PM)</option>
-                    <option value="2">Martes (9:00 AM - 7:00 PM)</option>
-                    <option value="3">Miércoles (9:00 AM - 7:00 PM)</option>
-                    <option value="4">Jueves (9:00 AM - 7:00 PM)</option>
-                    <option value="5">Viernes (9:00 AM - 7:00 PM)</option>
-                    <option value="6">Sábado (9:00 AM - 7:00 PM)</option>
-                    <option value="0">Domingo (10:00 AM - 3:00 PM)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="schedule-time" class="block text-xs text-[#27272A]/70 mb-1">Horario (America/Mexico_City)</label>
-                  <select id="schedule-time" class="w-full rounded-xl bg-[#FFFBF7] border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3 py-2.5 text-sm text-[#27272A] tabular-nums">
-                    <option value="12:00">12:00 hrs</option>
-                  </select>
-                </div>
-              </div>
-              <p id="schedule-validation-msg" class="text-xs text-[#27272A]/65 tabular-nums"></p>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- Vista previa en vivo con Pastel Bento ilustrado en SVG -->
-          <div class="lg:col-span-5 rounded-2xl border border-[#BE185D]/30 bg-[#FDF2F6]/65 p-6 shadow-sm flex flex-col justify-between space-y-5">
-            <div class="flex items-center justify-between gap-2 border-b border-[#BE185D]/15 pb-3">
-              <span class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Pastel Bento en vivo</span>
-              <span id="preview-delivery-badge" class="text-xs font-medium text-[#27272A]/80 bg-white border border-[#27272A]/15 rounded-lg px-2.5 py-0.5">Entrega: Punto medio</span>
+      <!-- 6. Visit, Allergen & Care FAQ Accordion -->
+      <section class="band band-linen" id="visita" aria-labelledby="visita-heading">
+        <div class="container visit-grid">
+          <div class="visit-card">
+            <h2 id="visita-heading">Visítanos en el obrador</h2>
+            <p>
+              Horneamos todos los días salvo el lunes, que reservamos para recibo de cacao, fruta y
+              mantenimiento de hornos. Si buscas rebanadas o cajas del día, recomendamos venir
+              antes de las 17:00 h.
+            </p>
+
+            <div class="visit-details-list">
+              <div class="visit-row">
+                <span class="visit-label">Dirección</span>
+                <span>Calle Abasolo 48, Col. Universal, 39080 Chilpancingo, Gro.</span>
+              </div>
+              <div class="visit-row">
+                <span class="visit-label">Horarios de mostrador</span>
+                <span class="spec-mono">Mar–Sáb 09:30–19:30 · Dom 10:00–16:00 · Lun cerrado</span>
+              </div>
+              <div class="visit-row">
+                <span class="visit-label">WhatsApp de pedidos</span>
+                <a class="spec-mono" href="https://wa.me/527561170294" target="_blank" rel="noopener noreferrer">
+                  756 117 0294
+                </a>
+              </div>
             </div>
 
-            <!-- Pastelito Bento ilustrado en SVG donde se escribe la frase en Fraunces -->
-            <div class="rounded-2xl bg-white border border-[#BE185D]/20 p-4 flex flex-col items-center justify-center">
-              <svg id="bento-preview-svg" class="w-full max-w-[270px] h-auto" viewBox="0 0 280 230" role="img" aria-label="Vista previa ilustrada del Mini Pastel Bento">
-                <!-- Caja pastel de cartón / base bento -->
-                <rect x="26" y="20" width="228" height="190" rx="22" fill="#F7EFEA" stroke="#27272A" stroke-opacity="0.16" stroke-width="1.5"/>
-                <!-- Papel encerado interior con esquinas suaves -->
-                <rect x="42" y="34" width="196" height="162" rx="18" fill="#FFFBF7" stroke="#BE185D" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="5 4"/>
-                <!-- Sombra suave del pastel -->
-                <ellipse cx="140" cy="118" rx="76" ry="70" fill="#BE185D" fill-opacity="0.06"/>
-                <!-- Pastel Bento redondo con crema -->
-                <circle cx="140" cy="115" r="70" fill="#FFFDFB" stroke="#BE185D" stroke-width="1.5"/>
-                <!-- Ribete de betún decorativo -->
-                <circle cx="140" cy="115" r="61" fill="none" stroke="#F4B4C8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-                <!-- Corazón minimalista arriba del texto -->
-                <path d="M140 72c-2.5-3.2-7-2.6-8.2.8-1 2.8 1.5 5.8 8.2 9.7 6.7-3.9 9.2-6.9 8.2-9.7-1.2-3.4-5.7-4-8.2-.8z" fill="#BE185D" fill-opacity="0.18" stroke="#BE185D" stroke-width="1.4" stroke-linejoin="round"/>
-                <!-- Texto dinámico en tipografía editorial Fraunces -->
-                <text id="bento-svg-text" x="140" y="114" text-anchor="middle" fill="#27272A" style="font-family: 'Fraunces', Georgia, serif; font-style: italic; font-size: 16px;">
-                  <tspan x="140" dy="0">Tu frase aquí</tspan>
-                </text>
-              </svg>
-              <p id="dedication-preview-text" class="mt-2 font-editorial italic text-lg text-[#27272A]/50 text-center break-words max-w-full">
-                Sin dedicatoria escrita
-              </p>
-            </div>
-
-            <div class="space-y-3">
-              <p id="studio-summary-line" class="text-xs text-[#27272A]/75 leading-relaxed">
-                Tu dedicatoria, modalidad y horario se envían automáticamente al pulsar “Cotizar / Pedir por WhatsApp”.
-              </p>
+            <div>
               <a
-                id="studio-wa-cta"
-                href="https://wa.me/527561170294"
+                class="btn btn-secondary"
+                href="https://maps.google.com/?q=Colonia+Universal+Chilpancingo+Guerrero"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] font-semibold text-sm py-3 px-4 transition"
               >
-                Cotizar / Pedir por WhatsApp
+                <i data-lucide="map-pin" width="16" height="16"></i>
+                <span>Cómo llegar en Google Maps</span>
               </a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Horarios, Ubicación y QR -->
-    <section id="horarios" class="bg-[#F7EFEA] border-t border-[#27272A]/12 reveal-block is-visible">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <div class="md:col-span-4 space-y-3">
-          <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Horarios de atención</p>
-          <ul id="hours-list" class="space-y-2 text-sm text-[#27272A]/85 tabular-nums">
-            <li>Lun a Sáb: 9:00 AM - 7:00 PM</li>
-            <li class="text-[#27272A]/70">Domingo: 10:00 AM - 3:00 PM</li>
-          </ul>
-          <p id="mexico-clock" class="text-xs text-[#27272A]/60 tabular-nums">Hora en America/Mexico_City: calculando…</p>
-        </div>
-
-        <div class="md:col-span-4 space-y-3 border-t md:border-t-0 md:border-l border-[#27272A]/12 pt-5 md:pt-0 md:pl-6">
-          <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Entregas y contacto</p>
-          <p id="location-address" class="text-sm text-[#27272A]/85 leading-relaxed">
-            Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)
-          </p>
-          <div class="flex flex-col gap-1.5 text-xs">
-            <a
-              href="https://maps.google.com/?q=Chilpancingo+Guerrero"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#BE185D] hover:text-[#27272A] underline underline-offset-4 w-fit transition"
-            >
-              Ver en Google Maps
-            </a>
-            <a
-              href="https://wa.me/527561170294"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[#27272A]/85 hover:text-[#BE185D] tabular-nums w-fit transition"
-            >
-              WhatsApp: 756 117 0294
-            </a>
-          </div>
-        </div>
-
-        <div id="qr" class="md:col-span-4 border-t md:border-t-0 md:border-l border-[#27272A]/12 pt-5 md:pt-0 md:pl-6 flex items-center gap-4">
-          <div class="bg-white border border-[#27272A]/15 rounded-xl p-2 shrink-0 shadow-sm">
-            <img
-              src="./qr.svg"
-              alt="Código QR de Dulce Detalle Repostería"
-              class="w-24 h-24 block"
-            >
-          </div>
-          <div class="space-y-2 min-w-0">
-            <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Vitrina en QR</p>
-            <p id="qr-url-label" class="text-[11px] text-[#27272A]/65 break-all">https://n1ckgz.github.io/demo-dulce-detalle/</p>
-            <a
-              href="./qr.svg"
-              download="qr.svg"
-              class="inline-flex items-center gap-1.5 rounded-lg bg-white border border-[#27272A]/20 hover:border-[#BE185D] px-3 py-1.5 text-xs font-semibold text-[#27272A] hover:text-[#BE185D] active:scale-95 transition"
-            >
-              Descargar QR (SVG)
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="bg-[#FFFBF7] border-t border-[#27272A]/10 py-6 px-4 sm:px-6 text-xs text-[#27272A]/60">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-      <p id="footer-nombre" class="font-editorial text-sm text-[#27272A]/85">Dulce Detalle Repostería</p>
-      <p id="footer-direccion">Col. Universal, Chilpancingo, Gro. (Entregas en punto medio y domicilio)</p>
-    </div>
-  </footer>
-
-  <!-- Barra flotante inferior (oculta cuando hay 0 ítems) -->
-  <div id="floating-cart-bar" class="fixed bottom-4 inset-x-4 z-40 hidden transition-all duration-200">
-    <div class="max-w-xl mx-auto rounded-2xl bg-[#27272A] text-[#FFFBF7] border border-[#BE185D]/60 px-4 py-3 shadow-2xl flex items-center justify-between gap-4">
-      <div class="min-w-0">
-        <p id="floating-cart-count" class="text-xs text-[#FFFBF7]/75 tabular-nums truncate">0 productos · Punto medio</p>
-        <p id="floating-cart-total" class="font-editorial text-lg font-medium text-[#FFFBF7] tabular-nums">$0 MXN</p>
-      </div>
-      <button
-        type="button"
-        id="open-drawer-btn"
-        class="rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] font-semibold text-sm px-5 py-2.5 transition cursor-pointer whitespace-nowrap"
-      >
-        Revisar pedido
-      </button>
-    </div>
-  </div>
-
-  <!-- Drawer lateral deslizable (slide-over) -->
-  <div id="cart-drawer-root" class="fixed inset-0 z-50 hidden" aria-hidden="true">
-    <div id="cart-backdrop" class="fixed inset-0 bg-[#27272A]/45 backdrop-blur-sm transition-opacity"></div>
-
-    <aside
-      id="cart-drawer-panel"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="drawer-title"
-      class="fixed inset-y-0 right-0 w-full max-w-md bg-[#FFFBF7] text-[#27272A] border-l border-[#27272A]/15 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-200"
-    >
-      <div class="px-6 py-5 border-b border-[#27272A]/12 flex items-center justify-between gap-4">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.16em] text-[#BE185D] font-semibold">Resumen del pedido</p>
-          <h2 id="drawer-title" class="font-editorial text-2xl font-medium text-[#27272A]">Tu selección</h2>
-        </div>
-        <button
-          type="button"
-          id="close-drawer-btn"
-          aria-label="Cerrar panel de pedido"
-          class="rounded-lg text-xs uppercase tracking-wider text-[#27272A]/75 hover:text-[#27272A] hover:border-[#BE185D] px-3 py-1.5 border border-[#27272A]/20 active:scale-95 cursor-pointer transition"
-        >
-          Cerrar
-        </button>
-      </div>
-
-      <div id="drawer-items" class="flex-1 overflow-y-auto px-6 py-4 divide-y divide-[#27272A]/10"></div>
-
-      <div class="px-6 py-5 border-t border-[#27272A]/12 bg-[#F7EFEA] space-y-4">
-        <div class="grid grid-cols-2 gap-3 text-xs border-b border-[#27272A]/10 pb-3">
           <div>
-            <span class="block text-[#27272A]/55">Entrega y horario</span>
-            <strong id="drawer-delivery-mode" class="text-sm text-[#BE185D] block">Punto medio</strong>
-            <span id="drawer-schedule-label" class="text-[11px] text-[#27272A]/70 tabular-nums block">Lunes · 12:00 hrs</span>
-          </div>
-          <div>
-            <span class="block text-[#27272A]/55">Dedicatoria</span>
-            <strong id="drawer-dedication" class="text-sm text-[#27272A] font-editorial italic truncate block">Sin frase</strong>
+            <h3>Cuidados, alérgenos y políticas de pedido</h3>
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>
+                  <span>¿Cómo debo transportar y refrigerar mi pastel?</span>
+                  <i class="faq-plus" data-lucide="plus" width="18" height="18"></i>
+                </summary>
+                <p class="faq-answer">
+                  Trasládalo siempre en superficie completamente plana (piso del copiloto o cajuela
+                  con aire acondicionado, nunca sobre el asiento inclinado). Mantenlo refrigerado
+                  entre 4 °C y 6 °C y sácalo 15 minutos antes de cortar para que la mantequilla
+                  fermentada y el ganache alcancen su textura óptima.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Información sobre alérgenos (lácteos, gluten, huevo y frutos secos)</span>
+                  <i class="faq-plus" data-lucide="plus" width="18" height="18"></i>
+                </summary>
+                <p class="faq-answer">
+                  Todo nuestro obrador trabaja diariamente con harina de trigo, mantequilla,
+                  crema, huevo, almendra y pistache. Podemos omitir frutos secos en la receta y
+                  decoración de tu pastel a medida si lo indicas en tu nota, pero no operamos una
+                  cocina certificada libre de trazas cruzadas.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>¿Cómo funciona el anticipo del 50 % y los cambios de fecha?</span>
+                  <i class="faq-plus" data-lucide="plus" width="18" height="18"></i>
+                </summary>
+                <p class="faq-answer">
+                  Los pasteles personalizados y cajas de 12 piezas quedan apartados en horno al
+                  recibir el 50 % de anticipo por transferencia o en mostrador; el resto se liquida
+                  al recoger o recibir. Aceptamos cambios de fecha o dedicatoria sin costo hasta
+                  36 horas antes de la hora programada.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>¿Qué zonas cubre la entrega refrigerada a domicilio?</span>
+                  <i class="faq-plus" data-lucide="plus" width="18" height="18"></i>
+                </summary>
+                <p class="faq-answer">
+                  Entregamos en hielera térmica rígida en Colonia Universal, Centro, Burócratas,
+                  Ruffo Figueroa y colonias aledañas con tarifa fija de $65 MXN. Para colonias más
+                  retiradas confirmamos la tarifa exacta por WhatsApp antes de agendar.
+                </p>
+              </details>
+            </div>
           </div>
         </div>
+      </section>
+    </main>
 
-        <div class="flex items-center justify-between">
-          <button type="button" id="clear-cart-btn" class="text-xs text-[#27272A]/65 hover:text-[#BE185D] underline underline-offset-4 cursor-pointer">Vaciar pedido</button>
-          <div class="text-right">
-            <span class="block text-[11px] uppercase tracking-[0.14em] text-[#27272A]/55">Total</span>
-            <span id="drawer-total" class="font-editorial text-2xl font-medium text-[#27272A] tabular-nums">$0 MXN</span>
-          </div>
-        </div>
-
-        <div>
-          <label for="order-notes" class="block text-xs text-[#27272A]/75 mb-1.5">Notas adicionales (opcional)</label>
-          <input
-            id="order-notes"
-            type="text"
-            maxlength="140"
-            placeholder="Punto de encuentro, referencia o detalle adicional"
-            class="w-full rounded-xl bg-white border border-[#27272A]/20 focus:border-[#BE185D] focus:outline-none px-3 py-2 text-sm text-[#27272A] placeholder-[#27272A]/40"
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand-lockup">
+          <svg
+            class="brand-emblem"
+            viewBox="0 0 40 40"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
+            <circle cx="20" cy="20" r="16.5" stroke="currentColor" stroke-width="1.35" stroke-dasharray="3.4 2.4" />
+            <circle cx="20" cy="20" r="11" stroke="#261C17" stroke-width="1.25" />
+            <circle cx="20" cy="20" r="2.2" fill="currentColor" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Dulce Detalle</span>
+            <span class="brand-sub">Obrador de Pastelería · Chilpancingo</span>
+          </span>
         </div>
 
-        <a
-          id="whatsapp-order-btn"
-          href="https://wa.me/527561170294"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full inline-flex items-center justify-center rounded-xl bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 text-[#FFFBF7] font-semibold text-sm py-3.5 px-5 transition"
-        >
-          Cotizar / Pedir por WhatsApp
-        </a>
-      </div>
-    </aside>
-  </div>
+        <nav class="footer-nav" aria-label="Enlaces del pie de página">
+          <a href="#vitrina">Vitrina</a>
+          <a href="#cotizador">Pastel a medida</a>
+          <a href="#obrador">Obrador</a>
+          <a href="#pedidos">Pedidos</a>
+          <a href="#visita">Visítanos</a>
+        </nav>
 
-  <script src="./app.js"></script>
-</body>
+        <span class="spec-mono">© 2026 Dulce Detalle</span>
+      </div>
+    </footer>
+
+    <!-- Accessible Mobile Navigation Drawer -->
+    <dialog class="drawer-dialog" id="mobile-nav-dialog" aria-labelledby="mobile-nav-title">
+      <div class="drawer-shell">
+        <div class="drawer-head">
+          <span class="brand-name" id="mobile-nav-title">Dulce Detalle</span>
+          <button type="button" class="btn-icon" id="mobile-nav-close" aria-label="Cerrar menú">
+            <i data-lucide="x" width="20" height="20"></i>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <nav class="mobile-nav-links" aria-label="Navegación móvil">
+            <a class="mobile-nav-link" href="#vitrina">Vitrina</a>
+            <a class="mobile-nav-link" href="#cotizador">Pastel a medida</a>
+            <a class="mobile-nav-link" href="#obrador">Obrador</a>
+            <a class="mobile-nav-link" href="#pedidos">Pedidos</a>
+            <a class="mobile-nav-link" href="#visita">Visítanos</a>
+          </nav>
+        </div>
+
+        <div class="drawer-foot">
+          <button type="button" class="btn btn-primary" id="mobile-tray-btn">
+            <i data-lucide="shopping-bag" width="17" height="17"></i>
+            <span>Ver charola (<span id="mobile-tray-count">0</span>)</span>
+          </button>
+          <span class="spec-mono">Mar–Sáb 09:30–19:30 · Dom 10:00–16:00</span>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Accessible Slide-Over Order Tray Drawer -->
+    <dialog class="drawer-dialog" id="charola-drawer" aria-labelledby="tray-drawer-title">
+      <div class="drawer-shell">
+        <div class="drawer-head">
+          <div>
+            <h3 id="tray-drawer-title">Charola de pedido</h3>
+            <span class="spec-mono" id="tray-drawer-lead">Listo mismo día</span>
+          </div>
+          <button type="button" class="btn-icon" id="tray-drawer-close" aria-label="Cerrar charola">
+            <i data-lucide="x" width="20" height="20"></i>
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <div class="tray-list" id="tray-drawer-list"></div>
+        </div>
+
+        <div class="drawer-foot">
+          <div class="total-line total-line--grand">
+            <span>Subtotal</span>
+            <span class="tabular" id="tray-drawer-subtotal">$0 MXN</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="tray-go-schedule-btn">
+            <i data-lucide="calendar-clock" width="17" height="17"></i>
+            <span>Elegir fecha y confirmar</span>
+          </button>
+          <button type="button" class="btn btn-subtle" id="tray-clear-btn">
+            <i data-lucide="trash-2" width="16" height="16"></i>
+            <span>Vaciar charola</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Accessible Order Confirmation & Printable/Downloadable Receipt Sheet -->
+    <dialog class="sheet-dialog" id="receipt-dialog" aria-labelledby="receipt-title">
+      <div class="receipt-shell">
+        <div class="drawer-head">
+          <div>
+            <h3 id="receipt-title">Comprobante de pedido</h3>
+            <span class="spec-mono">Folio <strong id="receipt-folio">DD-0000-000</strong></span>
+          </div>
+          <button type="button" class="btn-icon" id="receipt-close-btn" aria-label="Cerrar comprobante">
+            <i data-lucide="x" width="20" height="20"></i>
+          </button>
+        </div>
+
+        <div class="receipt-body">
+          <div class="receipt-meta-grid">
+            <div>
+              <span class="spec-label">Cliente</span>
+              <div id="receipt-customer">—</div>
+            </div>
+            <div>
+              <span class="spec-label">Fecha y horario</span>
+              <div id="receipt-schedule">—</div>
+            </div>
+            <div>
+              <span class="spec-label">Modalidad</span>
+              <div id="receipt-mode">—</div>
+            </div>
+            <div>
+              <span class="spec-label">Alérgenos / notas</span>
+              <div id="receipt-allergens">—</div>
+            </div>
+          </div>
+
+          <div class="receipt-items" id="receipt-items"></div>
+
+          <div class="order-totals">
+            <div class="total-line">
+              <span>Subtotal</span>
+              <span class="spec-mono" id="receipt-subtotal">$0 MXN</span>
+            </div>
+            <div class="total-line">
+              <span>Entrega refrigerada</span>
+              <span class="spec-mono" id="receipt-delivery">Sin costo</span>
+            </div>
+            <div class="total-line total-line--grand">
+              <span>Total estimado</span>
+              <span class="tabular" id="receipt-total">$0 MXN</span>
+            </div>
+          </div>
+
+          <p class="vitrina-desc" id="receipt-deposit-note"></p>
+        </div>
+
+        <div class="receipt-foot">
+          <button type="button" class="btn btn-subtle" id="receipt-download-btn">
+            <i data-lucide="download" width="16" height="16"></i>
+            <span>Descargar .txt</span>
+          </button>
+          <button type="button" class="btn btn-subtle" id="receipt-print-btn">
+            <i data-lucide="printer" width="16" height="16"></i>
+            <span>Imprimir</span>
+          </button>
+          <a
+            class="btn btn-primary"
+            id="receipt-wa-link"
+            href="https://wa.me/527561170294"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i data-lucide="send" width="16" height="16"></i>
+            <span>Confirmar por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
